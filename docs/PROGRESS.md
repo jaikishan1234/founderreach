@@ -4,7 +4,7 @@ Last updated: 2026-12-06
 
 ## Current Status
 
-**Phase: Planning complete (pre-implementation). No application code, no dependencies, no framework initialised.**
+**Phase: Phase 1 (Foundation) — toolchain initialised, styling configured, verification passed. Business features not started.**
 
 | Stage | Status |
 |-------|--------|
@@ -38,11 +38,49 @@ Last updated: 2026-12-06
 From DECISIONS.md / DATABASE_SCHEMA.md:
 - D-107 / R-7: Verification of approved external services — Groq model availability and free-tier limits, Gmail SMTP and app-password eligibility, Vercel runtime/processing limits/SMTP compatibility, and compatibility with the existing local Node.js version. All other review items (R-1…R-6, R-8…R-10) are resolved (D-025).
 
+## Database/Tooling Policy (confirmed 2026-12-06)
+
+- **Docker is not used and must not be introduced** — no Docker Desktop, containers, Dockerfiles or compose files; the approved database provider is **Neon PostgreSQL** (external, managed; D-018/D-019). No local PostgreSQL was configured and no database integration tests run during foundation setup (per `docs/TESTING.md`: automated tests mock external services; real-DB checks belong to D-107 verification later).
+- Drizzle (`drizzle.config.ts`, `drizzle/0000_phase2_schema.sql`, `src/db/schema/`) points at `DATABASE_URL_UNPOOLED ?? DATABASE_URL` (Neon connection strings) — no local database, no Docker.
+
+## Phase 1 — Foundation Setup (completed 2026-12-06)
+
+**Installed versions** (Node.js 22.13.0, npm 11.2.0):
+
+| Package | Version | Engine check |
+|---------|---------|--------------|
+| next / eslint-config-next | 16.5.0 | node ≥ 20.9.0 ✅ |
+| react / react-dom | 19.3.1 | ✅ |
+| eslint | 10.16.0 | `^20.19.0 \|\| ^22.13.0 \|\| >=24` — satisfied at exactly 22.13.0 ✅ |
+| tailwindcss | 4.3.3 (+ `@tailwindcss/turbopack` 4.3.3, Turbopack CSS loader in `next.config.ts`) | ✅ |
+| typescript | 5.9.3 | node ≥ 14.17 ✅ |
+| zod | ^4.6.7 | ✅ |
+| lucide-react | ^1.88.0 | ✅ |
+| shadcn/ui | CLI 4.24.1, style `radix-vega` (stable preset; new CLI: `radix-ui`, `cn`, `class-variance-authority`, `tw-animate-css`, `shadcn` runtime) | ✅ |
+
+**Extraneous packages** (`@emnapi/runtime`, `@img/sharp-wasm32`, `tslib` reported by `npm ls`): transitive dependencies of `radix-ui`/`shadcn` and optional platform binaries (sharp wasm32). Left in place — removal unnecessary and they resolve at install time on a fresh `npm install`.
+
+**Foundation changes:**
+- `components.json` created (shadcn/ui, radix-vega style, `@/components/ui` + `@/lib/utils` aliases, lucide icons).
+- `src/lib/utils.ts` (`cn` helper) and `src/app/globals.css` (shadcn token layer) added by `shadcn init`.
+- `src/app/globals.css` themed per `docs/UI_UX.md` §3: light mode only, page background `#F8FAFC`, white cards, slate-200 borders, primary violet `#7C3AED` (5.7:1 contrast with white text — WCAG AA), violet focus ring, success/warning/danger/info tokens (green/amber/red/blue 600). Dark tokens retained from the vega base but the `dark` class is never applied (light mode only for MVP).
+- `src/app/layout.tsx`: Geist + Geist Mono wired to `--font-sans` / `--font-mono` (scaffold default Inter removed); metadata set to FounderReach.
+- `.gitignore` unchanged (all original rules preserved).
+
+**Verification results:**
+- `npx tsc --noEmit` — ✅ no errors (re-run 2026-12-06 after Drizzle/schema additions: clean).
+- `npm run lint` (ESLint 10 + eslint-config-next 16) — ✅ no errors (re-run 2026-12-06: clean, including `drizzle.config.ts` and `src/db/schema/`).
+- `npm run build` (Next.js 16.5.0, Turbopack) — ✅ compiled, TypeScript passed, static pages generated (re-run 2026-12-06: pass).
+- Dev server smoke test — ✅ HTTP 200 at `/`, all 31 page assets loaded (0 broken), no console errors (re-run 2026-12-06 on port 3100: pass).
+- No compatibility issues found; no dependency version changes needed for Node.js 22.13.0.
+
+**Not done in this batch (by design):** Neon/Drizzle, auth, Groq, Gmail SMTP, business screens; external-service verification (D-107 / R-7 still open).
+
 ## Next Steps (in order)
 
 Per `docs/IMPLEMENTATION_PLAN.md`:
 
-1. **Phase 1 — Foundation**: verify local Node.js compatibility; initialise Next.js/TypeScript/Tailwind/shadcn-ui; env validation; verify Neon, Groq, Gmail SMTP and Vercel under D-107. **Not started.**
+1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
 2. **Phase 2 — Database and authentication**: six tables + enums, Drizzle migrations, connection/repositories, session auth, rate limiting. **Not started.**
 3. **Phase 3 — Dataset**: research, evidence, validated JSON seeds, idempotent ingestion, quality checks (research may run in parallel with Phases 4–6). **Not started.**
 4. **Phases 4–7**: profile/onboarding, discovery, composer, test sending/outreach. **Not started.**
