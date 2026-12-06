@@ -1,0 +1,60 @@
+# Euron Code - local memory and generated findings
+.euron/cache/
+.euron/knowledge/
+.euron/security/
+.euron/settings.local.json
+.euron/settings.json
+.euron/rules/learned.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials.json
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Build outputs
+dist/
+build/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# TypeScript
+*.tsbuildinfo
+
+# Deployment
+.vercel/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Local AI development tooling
+.euron/
+EURON.md
+
+# Local assignment and design references
+reference/
