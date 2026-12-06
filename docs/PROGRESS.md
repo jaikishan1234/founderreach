@@ -4,7 +4,7 @@ Last updated: 2026-12-06
 
 ## Current Status
 
-**Phase: Phase 1 (Foundation) — toolchain initialised, styling configured, verification passed. Business features not started.**
+**Phase: Phase 2 (Database & authentication) — Neon database connected and migrated, auth/sessions/rate limiting implemented, login + protected dashboard built, tests pass. Business features not started.**
 
 | Stage | Status |
 |-------|--------|
@@ -29,7 +29,7 @@ Last updated: 2026-12-06
 | `docs/PROGRESS.md` | ✅ Updated (this file) |
 | Architecture proposal | ✅ Superseded — stack/AI/schema/transport decisions approved 2026-12-05 (D-017…D-025); schema spec finalised |
 | Data sourcing (20 Indian startups) | ⏳ **Not started** — specification approved (`docs/DATA_SOURCING.md`, D-032); no records collected yet |
-| Implementation (vertical slices) | ⏳ **Not started** — no application code exists; plan documented in `docs/IMPLEMENTATION_PLAN.md` |
+| Implementation (vertical slices) | ⏳ **Phase 2 done** — foundation + database + auth implemented; Phases 3–7 not started |
 | Methodology doc (Google Doc) | ⏳ Not started |
 | Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not started |
 
@@ -76,12 +76,56 @@ From DECISIONS.md / DATABASE_SCHEMA.md:
 
 **Not done in this batch (by design):** Neon/Drizzle, auth, Groq, Gmail SMTP, business screens; external-service verification (D-107 / R-7 still open).
 
+## Phase 2 — Database and authentication (completed 2026-12-06)
+
+**Environment setup:**
+- `.env.local` (git-ignored) configured with `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `APP_PASSWORD`, `SESSION_SECRET`, `APP_URL`; Groq/SMTP variables left unset (optional for Phase 2). Fixed a malformed `DATABASE_URL_UNPOOLED==` line (double equals) discovered during migration.
+
+**Database connectivity and migration:**
+- Neon PostgreSQL connectivity verified with a read-only `SELECT 1` query (`scripts/db-check.ts`).
+- Confirmed only the corrected `0000_phase2_schema.sql` exists and matches `drizzle/meta/_journal.json`.
+- The official `drizzle-orm/neon-serverless/migrator` fails on the Neon serverless driver (opaque "Failed query: CREATE SCHEMA" error despite CREATE SCHEMA working via direct query), so the migration is applied by `scripts/db-apply-direct.ts`, which executes each `--> statement-breakpoint`-separated statement via the `neon()` query function. **All statements applied successfully (idempotent DDL).**
+- Verified via `scripts/db-verify.ts`: all six tables (`profiles`, `startups`, `founders`, `email_drafts`, `outreach_events`, `rate_limits`), all seven enums, and the indexes/constraints exist ✅
+- `package.json` scripts added: `db:migrate`, `db:check`, `db:verify`, `db:push`, `db:studio`.
+
+**Shared Drizzle client:**
+- `src/db/index.ts`: `@neondatabase/serverless` `Pool` (pooled, transaction-capable HTTP driver) + `drizzle-orm/neon-serverless` `drizzle(pool, { schema })`, lazy singletons, typed as `NeonDatabase<typeof schema>`. Transactions supported (Drizzle `db.transaction()` maps to Neon's transaction) per ARCHITECTURE.md §6.
+
+**Environment validation:**
+- `src/lib/env.ts`: centralized server-only Zod validation — `DATABASE_URL` required always; `DATABASE_URL_UNPOOLED`, `APP_PASSWORD` (min length), `SESSION_SECRET` (≥32 chars), `APP_URL`, Groq/SMTP and rate-limit vars optional per the spec; empty strings treated as unset; error messages list variable NAMES only, never values. `parseEnv(source)` accepts an explicit env object for tests.
+
+**Authentication and sessions (SECURITY.md §1):**
+- `src/server/auth/session.ts`: single-user `APP_PASSWORD`; HMAC-SHA256 signed stateless session (`base64url(payload).sig`, payload = issued-at), 24 h expiry, constant-time comparison (`timingSafeEqual` on fixed-length hashes for the password; signature check length-guarded + `timingSafeEqual`).
+- Cookie: `fr_session` — `HttpOnly`, `SameSite=Lax`, `Secure` in production (`src/server/auth/cookie.ts` centralises the flags).
+- `POST /api/auth/login` (`src/app/api/auth/login/route.ts`): origin check → rate limit → Zod body validation → constant-time password check → session cookie; generic failure message; 503 with secure local setup instructions when `APP_PASSWORD`/`SESSION_SECRET` missing (never prints secrets).
+- `POST /api/auth/logout` (`src/app/api/auth/logout/route.ts`): origin check + valid session required; clears the cookie.
+- Server-side guards: `src/server/auth/guard.ts` (`requireSession()` for API routes) + `src/app/dashboard/page.tsx` (server component redirect).
+- CSRF/origin protection: `src/server/auth/origin.ts` — every non-GET checks `Origin`/`Referer` against the request origin and configured `APP_URL`.
+
+**Rate limiting (SECURITY.md §3, D-031):**
+- `src/server/auth/rate-limit.ts`: atomic fixed-window upsert on the existing `rate_limits` table (single parameterised `INSERT ... ON CONFLICT ... RETURNING` statement — race-free across serverless instances, no Redis); login-specific (per hashed peer key, `src/server/auth/client-key.ts` SHA-256 peppered) + global cap; HTTP 429 + `Retry-After`; opportunistic expired-row cleanup via the `expires_at` index.
+
+**Login interface and navigation:**
+- `src/app/(auth)/login/page.tsx`: centred card per UI_UX.md §4 — Geist typography, violet primary, Lucide icons, shadcn/ui components (`Button`, `Input`, `Label`, `Card` added to `src/components/ui/`), loading state, inline validation, `role="alert"` errors, useful messages per status code, accessible labels/aria.
+- `src/proxy.ts` (Next.js 16 renamed `middleware.ts` → `proxy.ts`): redirects unauthenticated users away from protected pages (`/dashboard` etc.) to `/login?next=…` and authenticated users away from `/login` to `/dashboard`; validates the session HMAC in the edge runtime with Web Crypto.
+- `src/app/(dashboard)/dashboard/page.tsx` + `logout-button.tsx`: minimal protected destination (sign-in confirmation + sign-out only — no business features).
+
+**Tests and verification:**
+- `vitest.config.ts` + `vite-tsconfig-paths` (dev dependency) for `@/` alias support; `tsx` (dev) for the DB scripts.
+- `src/server/auth/__tests__/session.test.ts` (sign/verify round-trip, tampered token, 24 h expiry, empty token, password check) and `src/server/auth/__tests__/rate-limit.test.ts` (allowed within limit, defaults) — all pass ✅
+- `npx tsc --noEmit` ✅ · `npm run lint` ✅ · `npx vitest run` ✅ 8/8 · `npm run build` ✅ (routes: `/`, `/login`, `/dashboard`, `/api/auth/login`, `/api/auth/logout`, proxy).
+
+**Remaining limitations:**
+- D-107 external-service verification still open (Groq, Gmail SMTP, Vercel) — required before Phases 4–7 depend on them.
+- `drizzle-kit push` requires a TTY for its diff prompt — not used; migrations go through `db:migrate`.
+- No repository layer yet (per-plan Phase 4+); `getDb()` is the only DB entry point.
+
 ## Next Steps (in order)
 
 Per `docs/IMPLEMENTATION_PLAN.md`:
 
 1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
-2. **Phase 2 — Database and authentication**: six tables + enums, Drizzle migrations, connection/repositories, session auth, rate limiting. **Not started.**
+2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
 3. **Phase 3 — Dataset**: research, evidence, validated JSON seeds, idempotent ingestion, quality checks (research may run in parallel with Phases 4–6). **Not started.**
 4. **Phases 4–7**: profile/onboarding, discovery, composer, test sending/outreach. **Not started.**
 5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
@@ -95,7 +139,7 @@ Per `docs/IMPLEMENTATION_PLAN.md`:
 
 ## Risks / Watch-items
 
-- **Deadline is tight** (2 days from 2026-12-05 to 2026-12-07 18:00 IST) — keep scope to the 5 core flows + database note; brownie-point features only if time remains.
+- **Deadline is tight** (2026-12-05 → 2026-12-07 18:00 IST) — Phase 1–2 done 2026-12-06; ~1.5 days remain for Phases 3–10. Keep scope to the 5 core flows + database note.
 - **D-102/D-104 interaction**: whichever AI/transport choices are made must not force secrets into the repo or paid spend; document costs for the methodology doc as they are chosen.
 - **Mapped inaccessible** (paywall) — assignment brief is the sole reference for product shape; UI direction must stay original (D-013); nine UI design references selected as direction only (not copied).
 - **Unverified services** (D-107): Groq/Gmail SMTP/Vercel assumptions must be confirmed before implementation slices depend on them — failure modes: extraction quality, SMTP restrictions, function-duration limits.
