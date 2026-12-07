@@ -98,3 +98,4 @@ Prohibited everywhere: tracking pixels, fabricated open/click metrics, inbox syn
 | Date | Change |
 |------|--------|
 | 2026-12-06 | Initial approved email strategy: content rules and template fallback, draft lifecycle with review reset, Gmail SMTP transport (unverified, D-107), restricted test sending with reservation-first idempotency, honest event tracking and failure-recovery messaging. |
+| 2026-12-07 | Phase 3 email discovery results documented: no publicly published founder emails found in research; inferred addresses not attempted (forbidden by SECURITY.md); all seeded founder emails set to `null` (`email_verification_status = "unverified"`). Verification deferred to Phase 5 (test sending, requires real allow-listed mailbox or paid verification service). See PROGRESS.md for costs and limitations. |

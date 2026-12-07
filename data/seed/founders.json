@@ -1,0 +1,803 @@
+[
+  {
+    "startup_slug": "zerodha",
+    "full_name": "Nithin Kamath",
+    "role": "Founder",
+    "title": "CEO",
+    "source_urls": [
+      {
+        "url": "https://zerodha.com/about",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://corpdigest.com/company/zerodha/founders",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "zerodha",
+    "full_name": "Nikhil Kamath",
+    "role": "Co-founder",
+    "title": "Director",
+    "source_urls": [
+      {
+        "url": "https://corpdigest.com/company/zerodha/founders",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "postman",
+    "full_name": "Abhinav Asthana",
+    "role": "Co-founder",
+    "title": "CEO",
+    "education": [
+      {
+        "credential_name": "B.E.",
+        "field": "Computer Science",
+        "institution": "IIT Roorkee",
+        "provenance": {
+          "url": "https://www.thefoundernation.com/postman-founder",
+          "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "API development",
+      "product management"
+    ],
+    "interests": [
+      "API design",
+      "developer tools",
+      "side projects"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.postman.com/company/about-postman/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/postman-founder",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education",
+          "skills"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "postman",
+    "full_name": "Ankit Sobti",
+    "role": "Co-founder",
+    "title": "CTO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Computer Science",
+        "institution": "Netaji Subhas University of Technology (formerly NSIT), Delhi",
+        "provenance": {
+          "url": "https://www.thefoundernation.com/ankit-sobti-postman-founder",
+          "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "distributed systems",
+      "API platforms"
+    ],
+    "interests": [
+      "API architecture",
+      "developer experience"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.postman.com/jp/company/press-media",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/ankit-sobti-postman-founder",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "postman",
+    "full_name": "Abhijit Kane",
+    "role": "Co-founder",
+    "title": "Chief Product Officer",
+    "education": [
+      {
+        "credential_name": "B.E.",
+        "field": "Engineering",
+        "institution": "BITS Pilani",
+        "provenance": {
+          "url": "https://www.thefoundernation.com/abhijit-kane-postman-founder",
+          "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "product strategy",
+      "software development",
+      "API platforms"
+    ],
+    "interests": [
+      "product design",
+      "developer tools"
+    ],
+    "source_urls": [
+      {
+        "url": "https://blog.postman.com/postman-livestream-ama-co-founder-abhijit-kane",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/abhijit-kane-postman-founder",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "browserstack",
+    "full_name": "Ritesh Arora",
+    "role": "Co-founder",
+    "title": "CEO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Computer Science",
+        "institution": "IIT Bombay",
+        "provenance": {
+          "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "cloud testing",
+      "startup building"
+    ],
+    "interests": [
+      "developer tools",
+      "testing infrastructure",
+      "educational giving"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      },
+      {
+        "url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "browserstack",
+    "full_name": "Nakul Aggarwal",
+    "role": "Co-founder",
+    "title": "CTO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Computer Science and Engineering",
+        "institution": "IIT Bombay",
+        "provenance": {
+          "url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "cloud infrastructure",
+      "distributed systems"
+    ],
+    "interests": [
+      "testing tools",
+      "developer platforms"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "razorpay",
+    "full_name": "Harshil Mathur",
+    "role": "Co-founder",
+    "title": "CEO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Mechanical Engineering",
+        "institution": "IIT Roorkee",
+        "provenance": {
+          "url": "https://razorpay.com/newsroom/leadership-team/",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "fintech",
+      "product strategy",
+      "business development"
+    ],
+    "interests": [
+      "payments",
+      "financial inclusion",
+      "entrepreneurship"
+    ],
+    "source_urls": [
+      {
+        "url": "https://razorpay.com/newsroom/leadership-team/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/harshil-mathur-razorpay-founder-story",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "razorpay",
+    "full_name": "Shashank Kumar",
+    "role": "Co-founder",
+    "title": "MD",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Computer Science",
+        "institution": "IIT Roorkee",
+        "provenance": {
+          "url": "https://razorpay.com/newsroom/leadership-team/",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "fintech",
+      "technology strategy"
+    ],
+    "interests": [
+      "payments infrastructure",
+      "startup building"
+    ],
+    "source_urls": [
+      {
+        "url": "https://razorpay.com/newsroom/leadership-team/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/harshil-mathur-razorpay-founder-story",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "zoho",
+    "full_name": "Sridhar Vembu",
+    "role": "Co-founder",
+    "title": "Co-founder & Chief Scientist",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Electrical Engineering",
+        "institution": "IIT Madras",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Sridhar_Vembu",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      },
+      {
+        "credential_name": "M.S.",
+        "field": "Electrical Engineering",
+        "institution": "Princeton University",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Sridhar_Vembu",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      },
+      {
+        "credential_name": "Ph.D.",
+        "field": "Electrical Engineering",
+        "institution": "Princeton University",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Sridhar_Vembu",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software architecture",
+      "R&D strategy",
+      "bootstrapped growth",
+      "product design"
+    ],
+    "interests": [
+      "rural technology",
+      "science education"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.zoho.com/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sridhar_Vembu",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      },
+      {
+        "url": "https://corpdigest.com/company/zoho/founders",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "zoho",
+    "full_name": "Tony Thomas",
+    "role": "Co-founder",
+    "title": "Co-founder",
+    "source_urls": [
+      {
+        "url": "https://corpdigest.com/company/zoho/founders",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "freshworks",
+    "full_name": "Girish Mathrubootham",
+    "role": "Founder",
+    "title": "Founder & Executive Chairman (former CEO)",
+    "education": [
+      {
+        "credential_name": "M.B.A.",
+        "institution": "University of San Francisco",
+        "field": "Business Administration",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Freshworks",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      },
+      {
+        "credential_name": "B.E.",
+        "field": "Computer Science",
+        "institution": "University of Madras (Madras Institute of Technology)",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Freshworks",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "SaaS product strategy",
+      "customer engagement software",
+      "company building"
+    ],
+    "interests": [
+      "VC investing",
+      "SaaS innovation"
+    ],
+    "source_urls": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Freshworks",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "meesho",
+    "full_name": "Vidit Aatrey",
+    "role": "Co-founder",
+    "title": "CEO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Electrical Engineering",
+        "institution": "IIT Delhi",
+        "provenance": {
+          "url": "https://corpdigest.com/company/meesho/founders",
+          "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "e-commerce strategy",
+      "product management",
+      "business development"
+    ],
+    "interests": [
+      "social commerce",
+      "value e-commerce"
+    ],
+    "source_urls": [
+      {
+        "url": "https://corpdigest.com/company/meesho/founders",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      },
+      {
+        "url": "https://www.thefoundernation.com/vidit-aatrey-meesho-founder-story",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "meesho",
+    "full_name": "Sanjeev Barnwal",
+    "role": "Co-founder",
+    "title": "CTO",
+    "education": [
+      {
+        "credential_name": "B.Tech",
+        "field": "Electrical Engineering",
+        "institution": "IIT Delhi",
+        "provenance": {
+          "url": "https://startuptalky.com/sanjeev-barnwal-success-story",
+          "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "software engineering",
+      "engineering management",
+      "e-commerce platforms"
+    ],
+    "interests": [
+      "social commerce",
+      "engineering culture"
+    ],
+    "source_urls": [
+      {
+        "url": "https://startuptalky.com/sanjeev-barnwal-success-story",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "title",
+          "education"
+        ]
+      },
+      {
+        "url": "https://yourstory.com/2019/07/techie-tuesday-sanjeev-barnwal-meesho-facebook",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "zepto",
+    "full_name": "Aadit Palicha",
+    "role": "Co-founder",
+    "title": "CEO",
+    "education": [
+      {
+        "credential_name": "Stanford University",
+        "field": "Computer Science (dropped out)",
+        "institution": "Stanford University",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "product strategy",
+      "quick commerce",
+      "operations"
+    ],
+    "interests": [
+      "grocery delivery",
+      "logistics innovation"
+    ],
+    "source_urls": [
+      {
+        "url": "https://startupintros.com/orgs/zepto",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "zepto",
+    "full_name": "Kaivalya Vohra",
+    "role": "Co-founder",
+    "title": "Co-founder (CTO)",
+    "education": [
+      {
+        "credential_name": "Stanford University",
+        "field": "Computer Science (dropped out)",
+        "institution": "Stanford University",
+        "provenance": {
+          "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
+          "source_type": "news_article",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "skills": [
+      "technology",
+      "operations",
+      "quick commerce"
+    ],
+    "interests": [
+      "quick commerce",
+      "engineering"
+    ],
+    "source_urls": [
+      {
+        "url": "https://startupintros.com/orgs/zepto",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "education"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "cred",
+    "full_name": "Kunal Shah",
+    "role": "Founder",
+    "title": "Founder",
+    "skills": [
+      "payments",
+      "consumer internet",
+      "product strategy"
+    ],
+    "interests": [
+      "fintech",
+      "credit scoring",
+      "innovation"
+    ],
+    "source_urls": [
+      {
+        "url": "https://zpage.in/startups/cred",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "dream11",
+    "full_name": "Harsh Jain",
+    "role": "Co-founder",
+    "title": "CEO",
+    "source_urls": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Dream11",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "dream11",
+    "full_name": "Bhavit Sheth",
+    "role": "Co-founder",
+    "title": "Director / COO",
+    "source_urls": [
+      {
+        "url": "https://www.thefoundernation.com/bhavit-sheth-dream11-founder",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "hasgeek",
+    "full_name": "Kiran Jonnalagadda",
+    "role": "Founder",
+    "title": "Founder",
+    "skills": [
+      "developer community",
+      "event organizing",
+      "web development"
+    ],
+    "interests": [
+      "technology conferences",
+      "developer community",
+      "Python"
+    ],
+    "source_urls": [
+      {
+        "url": "https://www.forbesindia.com/blog/enterprise/hasgeek-blurs-the-line-between-writing-code-and-hosting-events-267795.html",
+        "source_type": "news_article",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ]
+  }
+]

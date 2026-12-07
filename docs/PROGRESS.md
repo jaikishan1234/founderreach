@@ -126,7 +126,7 @@ Per `docs/IMPLEMENTATION_PLAN.md`:
 
 1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
 2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
-3. **Phase 3 — Dataset**: research, evidence, validated JSON seeds, idempotent ingestion, quality checks (research may run in parallel with Phases 4–6). **Not started.**
+3. **Phase 3 — Dataset**: ✅ **done** (2026-12-07) — 11 startups, 20 founders seeded; idempotent seed script, Zod validation; all checks pass.
 4. **Phases 4–7**: profile/onboarding, discovery, composer, test sending/outreach. **Not started.**
 5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
 

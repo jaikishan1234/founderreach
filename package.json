@@ -12,7 +12,8 @@
     "db:check": "tsx scripts/db-check.ts",
     "db:verify": "tsx scripts/db-verify.ts",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
