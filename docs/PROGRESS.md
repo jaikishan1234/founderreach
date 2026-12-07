@@ -4,7 +4,19 @@ Last updated: 2026-12-06
 
 ## Current Status
 
-**Phase: Phase 2 (Database & authentication) — Neon database connected and migrated, auth/sessions/rate limiting implemented, login + protected dashboard built, tests pass. Business features not started.**
+**Phase: Phases 4–5 implemented — profile onboarding, resume extraction integration, founder discovery and deterministic matching. Live Groq and end-to-end verification remain outstanding.**
+
+## Phases 4–5 — Profile and discovery (2026-12-07)
+
+Follow-up verification: implemented the five-point education-family rule (conservative explicit IIT, IIM, NIT and BITS families; matching field required), snake_case profile API contracts and discovery pagination. The specification does not enumerate institution families, so other families score zero unless exact institutions match. Against Neon, an isolated temporary profile was created, read, confirmed, edited and deleted; ranked results, pagination and founder detail navigation were verified with the 20 seeded founders. Cleanup was verified. Focused tests, TypeScript, ESLint and production build passed. Groq remains unconfigured and live extraction unverified.
+
+`npm audit` reports four moderate package entries on a single development-tool dependency path: `drizzle-kit` → `@esbuild-kit/esm-loader` → `@esbuild-kit/core-utils` → vulnerable `esbuild` (GHSA-67mh-4wv8-2f99). `npm audit --omit=dev` reports zero vulnerabilities. The advisory affects the esbuild development server, not the deployed application runtime. npm proposes a breaking downgrade of drizzle-kit; no forced change was applied. Reassess a compatible upstream fix or a carefully tested dependency override later.
+
+- Added protected manual profile editing, confirmation and deletion; optional in-memory PDF extraction with unpdf, bounded Groq requests, Zod validation and editable review. Manual entry remains available when Groq is missing or fails. PDFs are not stored.
+- Added protected founder list/detail APIs and responsive discovery and founder pages using the existing Neon founder/startup records. Matching uses deterministic weighted evidence, with search, industry, location and stage filters; scores and reasons are computed at request time. Founder email availability is shown honestly and the future composer is disabled.
+- Added matching and profile-validation tests. TypeScript, ESLint and 14 unit tests passed. Production build passed using Next.js's documented Turbopack worker-thread setting after the default worker connection was blocked locally.
+- `GROQ_API_KEY` and `GROQ_MODEL` are absent locally; Groq extraction and live provider/model compatibility remain unverified (D-107). End-to-end database/UI and PDF-to-Groq testing remain outstanding. The dataset has 11 startups and 20 founders, and founder email addresses are unavailable. Email composition and sending remain Phase 6+.
+- Installing the approved `unpdf` dependency reported four moderate dependency audit findings; no automatic breaking audit fix was applied.
 
 | Stage | Status |
 |-------|--------|
@@ -29,7 +41,7 @@ Last updated: 2026-12-06
 | `docs/PROGRESS.md` | ✅ Updated (this file) |
 | Architecture proposal | ✅ Superseded — stack/AI/schema/transport decisions approved 2026-12-05 (D-017…D-025); schema spec finalised |
 | Data sourcing (20 Indian startups) | ⏳ **Not started** — specification approved (`docs/DATA_SOURCING.md`, D-032); no records collected yet |
-| Implementation (vertical slices) | ⏳ **Phase 2 done** — foundation + database + auth implemented; Phases 3–7 not started |
+| Implementation (vertical slices) | ⏳ Phases 1–5 implemented; Phase 4–5 live Groq verification and Phases 6–7 remain |
 | Methodology doc (Google Doc) | ⏳ Not started |
 | Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not started |
 
@@ -127,7 +139,7 @@ Per `docs/IMPLEMENTATION_PLAN.md`:
 1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
 2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
 3. **Phase 3 — Dataset**: ✅ **done** (2026-12-07) — 11 startups, 20 founders seeded; idempotent seed script, Zod validation; all checks pass.
-4. **Phases 4–7**: profile/onboarding, discovery, composer, test sending/outreach. **Not started.**
+4. **Phases 4–5**: profile/onboarding and discovery implemented and verified against Neon; live Groq extraction remains unverified. **Phases 6–7** (composer and outreach) not started.
 5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
 
 ## Working Agreements

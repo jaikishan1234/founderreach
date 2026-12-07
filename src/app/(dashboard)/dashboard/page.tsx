@@ -8,6 +8,7 @@ import { LayoutDashboard, ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SESSION_COOKIE, verifySession } from "@/server/auth/session";
 import { LogoutButton } from "./logout-button";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -41,15 +42,12 @@ export default async function DashboardPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground">
-          FounderReach is being built in phases. Dataset collection, founder discovery, the email
-          composer and outreach tracking arrive in the next phases — this page confirms that
-          authentication, sessions and protected routing already work end to end.
+          Build and confirm your profile to discover founders whose backgrounds and companies
+          align with your interests.
         </CardContent>
       </Card>
 
-      <p className="text-center text-sm text-muted-foreground">
-        Phase 2 — database, authentication and rate limiting. Business features follow.
-      </p>
+      <div className="flex flex-wrap gap-4"><Link className="rounded-lg bg-violet-700 px-5 py-3 text-white" href="/onboarding">Create or edit profile</Link><Link className="rounded-lg border bg-white px-5 py-3" href="/discover">Discover founders</Link></div>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   /* config options here */
   turbopack: {
     rules: {
