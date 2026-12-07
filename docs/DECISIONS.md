@@ -186,6 +186,10 @@ Status key: ✅ Approved · 🔓 Unresolved (deferred by instruction) · Format:
 
 ---
 
+### D-035 Matching quality and evidence (2026-12-07)
+
+User approved extending the existing 10-point interest component to include source-supported company industry/tags, alongside shared founder interests. Labels distinguish company alignment from shared founder interests; one interest counts once and company evidence credited for industry cannot be credited again for interests. Weights remain 30/25/20/10/10/5, and missing weights are not redistributed. Use conservative aliases with C, C++ and C# distinct; a description or careers URL alone cannot establish a hiring area. Prompt users to enter missing role/industry preferences rather than populating them, and explain missing evidence separately from no match. Details are in AI_STRATEGY.md.
+
 ## 3. Change Log
 
 | Date | Change |

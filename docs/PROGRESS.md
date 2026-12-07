@@ -4,7 +4,29 @@ Last updated: 2026-12-07
 
 ## Current Status
 
-**Phase: Phases 3–5 implemented; Phase 3 contact-first enrichment updated 2026-12-07. The user reports live Groq extraction and founder discovery manually tested successfully.**
+**Phase: Phases 3–7 implemented; Phase 3 contact-first enrichment updated 2026-12-07. The user reports live Groq extraction and founder discovery manually tested successfully.**
+
+## Email sender identity correction (2026-12-07)
+
+- Made Groq's context explicit: the confirmed profile is the sender, the selected founder is the recipient, and company facts and matching evidence are separate. The prompt requires the job seeker's first-person voice, founder greeting and sender signature; it prohibits unsupported hiring, company-stack, familiarity and shared-history claims.
+- Added conservative checks for reversed greeting, signature and first-person founder identity, plus common unsupported hiring and stack claims. Invalid AI responses fall back to the correctly addressed deterministic template. These checks are heuristics and cannot prove every generated statement; manual review remains required.
+- Regeneration now invalidates review even when generated text is unchanged, while keeping the draft's founder and refreshed profile context. The opt-in Neon regression test verified this behavior and removed its temporary draft and events.
+- Live Groq returned HTTP 200; one response produced AI content that passed identity and claim checks, while other responses safely fell back to the template (including the final check after tightening validation). The live checks did not save or send email. The full automated suite passed 49 tests, the latest focused generation/validation run passed 23 tests, and the opt-in Neon test separately passed; TypeScript and ESLint passed.
+
+## Matching quality follow-up (2026-12-07)
+
+- Added profile preference prompts, conservative aliases (including distinct C/C++/C#), sourced hiring-area handling, source-supported company interest alignment and explicit missing-evidence explanations. Company evidence already used for industry cannot score again in interests; scoring weights remain unchanged. Current schema has no structured hiring areas, and a general description or careers URL is not treated as one.
+- Read-only recalculation against the existing confirmed profile: 27 founders, minimum 0, maximum 6, average 1.70, 18 zero-score founders. Eight founders earn 5 from sourced company-industry alignment; one earns 6 from two shared skills. The profile still has no preferred roles or industries and was not modified. Many curated startup tags lack explicit field-level source support and therefore cannot contribute to company-interest alignment.
+- Matching tests, TypeScript and ESLint passed. No seed records, profile data or dependencies were changed in this follow-up.
+
+## Phases 6–7 — Composer and restricted outreach (2026-12-07)
+
+- Added authenticated draft APIs and responsive composer/tracker screens, linked from discovery and founder profiles. Generation uses confirmed profile data, sourced founder/startup facts and deterministic match evidence; Groq output is bounded and Zod-validated, with conservative unsupported-claim checks and an honest deterministic-template fallback. Users can write manually, edit, regenerate and review drafts even without a founder email. Review the content carefully: automated checks cannot prove every AI claim is true.
+- Saved edits atomically invalidate prior review. SMTP test sending requires a reviewed draft, server-configured allow-list and secure Gmail SMTP configuration; the selected test address is server-resolved and checked against every known founder address. The founder recipient is never used as the SMTP envelope recipient. Authentication, origin checks, validation, rate limits and header protection apply. Simulation is separately labelled and never contacts SMTP.
+- Implemented reservation-first idempotency with immutable message snapshots, linked accepted/failed/unknown events, no automatic retry of uncertain outcomes, manual reply/follow-up entries, archive, and chronological history. SMTP acceptance is not represented as delivery. A pending reservation blocks archiving.
+- Neon verification covered creation, edits, review and invalidation, concurrent duplicate simulation requests, reply/follow-up entries and archiving; the temporary draft and events were removed. Production-server smoke checks returned 200 for authenticated discovery, tracker and outreach API; an unauthenticated request returned 401 and a cross-origin mutation returned 403. No external email was sent. Mocked tests cover SMTP outcomes and allow-list behavior. The optional Neon test is explicitly opt-in.
+- `SMTP_HOST` and `SMTP_PORT` are configured locally; `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` and `TEST_EMAIL_ALLOWLIST` are missing. Genuine test sending requires those values in `.env.local`, with `SMTP_PORT=465`, an eligible Gmail app password, and a test inbox belonging to the operator. Live Gmail SMTP eligibility, actual test acceptance/delivery and Vercel compatibility remain unverified. Groq email generation was not live-tested in this batch; the deterministic fallback was verified.
+- Automated verification: 35 tests passed (one opt-in Neon test separately passed), TypeScript and ESLint passed, and the production build passed. An initial concurrent build ran out of memory; a later sandboxed build hit Windows EPERM in build output, and an outside-sandbox rerun passed. Existing four moderate development dependency audit findings remain; no forced upgrade was applied.
 
 ## Contact-first enrichment (2026-12-07)
 
@@ -54,7 +76,7 @@ Follow-up verification: implemented the five-point education-family rule (conser
 | `docs/PROGRESS.md` | ✅ Updated (this file) |
 | Architecture proposal | ✅ Superseded — stack/AI/schema/transport decisions approved 2026-12-05 (D-017…D-025); schema spec finalised |
 | Data sourcing (20 Indian startups) | ⏳ 18 companies and 27 founders collected; 8 public unverified founder contacts. Further source verification remains; 20-company target not reached. |
-| Implementation (vertical slices) | ⏳ Phases 1–5 implemented; user reports live Groq and discovery manually tested. Phases 6–7 remain. |
+| Implementation (vertical slices) | ✅ Phases 1–7 implemented; restricted SMTP test requires local credentials and an operator-owned test inbox. |
 | Methodology doc (Google Doc) | ⏳ Not started |
 | Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not started |
 
@@ -152,7 +174,7 @@ Per `docs/IMPLEMENTATION_PLAN.md`:
 1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
 2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
 3. **Phase 3 — Dataset**: 18 startups and 27 founders seeded; source quality and contact audit recorded above. The 20-company target and further source verification remain open.
-4. **Phases 4–5**: profile/onboarding and discovery implemented and verified against Neon; user reports live Groq extraction and discovery manually tested successfully. **Phases 6–7** (composer and outreach) not started.
+4. **Phases 4–7**: onboarding, discovery, composer and restricted outreach implemented; SMTP credentials and a genuine allow-listed test send remain to be verified.
 5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
 
 ## Working Agreements

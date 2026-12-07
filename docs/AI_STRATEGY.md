@@ -51,18 +51,18 @@ Pure functions over the confirmed `profiles` row and `founders ⨝ startups` rec
 | Skills alignment | 30 | `profiles.skills` vs `founders.skills` |
 | Industry alignment | 25 | `profiles.preferred_industries` vs `startups.industry` (+ `startups.tags`) |
 | Preferred role alignment | 20 | `profiles.preferred_roles` vs `founders.role`, `startups.careers_url` context |
-| Shared professional interests | 10 | `profiles.interests` vs `founders.interests` |
+| Professional interests | 10 | `profiles.interests` vs `founders.interests` or source-supported `startups.industry` / `startups.tags` |
 | Education commonality | 10 | `profiles.education` entries vs `founders.education` |
 | Past company commonality | 5 | `profiles.experience[].company` vs `founders.experience[].company` |
 
 ### 3.2 Deterministic formulas
 
-All comparisons run on **normalised tokens**: trim, lowercase, collapse whitespace, strip punctuation; aliases are a small curated map (e.g. `js → javascript`, `ml → machine learning`); comparison is **token equality/containment at word boundaries** — never arbitrary substring matching (`"java"` must not match `"javascript"`). Duplicate evidence is de-duplicated before scoring (a skill listed twice counts once).
+All comparisons run on **normalised tokens**: trim, lowercase, collapse whitespace and normalise separators while preserving distinctions between C, C++ and C#. A small curated alias map covers JS/JavaScript, TS/TypeScript, Node.js/NodeJS, Postgres/PostgreSQL, ML/machine learning, AI/artificial intelligence, fintech/financial technology and SaaS/software as a service. Comparison uses **token equality/containment at word boundaries** — never arbitrary substring matching (`"java"` must not match `"javascript"`). Duplicate evidence is de-duplicated before scoring (a skill listed twice counts once).
 
 - **Skills (30):** `30 × |matched| / |profile skills|`, where matched = profile skills with a normalised/alias-equal counterpart in `founders.skills`. Bounded by the smaller set: capped at 30, and never above 30 when the profile lists ≥ 1 skill.
 - **Industry (25):** 25 if any `profiles.preferred_industries` entry matches `startups.industry` (normalised, alias-aware, also checked against `startups.tags`); 0 otherwise.
-- **Preferred role (20):** 20 if any `preferred_roles` entry matches `founders.role` tokens (e.g. preferred `"Founding Engineer"` matches role `"Co-founder & Founding Engineer"`); 10 if it matches only the startup's domain/careers context (documented company hiring areas); 0 otherwise. **A founder's job title is not treated as an available vacancy; no hiring intent is inferred.**
-- **Shared interests (10):** `10 × |matched interests| / min(|profile interests|, 2)` capped at 10 — a few genuine overlaps saturate; missing data scores 0.
+- **Preferred role (20):** 20 if any `preferred_roles` entry matches `founders.role` tokens (e.g. preferred `"Founding Engineer"` matches role `"Co-founder & Founding Engineer"`); 10 only for a structured company hiring area supported by a source explicitly identifying `hiring_areas`. The current database has no structured hiring-area field, so the 10-point path cannot currently contribute. A general description or careers URL alone is not hiring evidence. **A founder's job title is not treated as an available vacancy; no hiring intent is inferred.**
+- **Professional interests (10):** `10 × |matched interests| / min(|profile interests|, 2)` capped at 10. A distinct interest can match a founder interest or align with a company industry/tag that has field-level source support. For company evidence, the full normalised user interest must occur at word boundaries within the industry/tag; an unsourced field contributes nothing. A founder interest and company alignment are labelled differently. An interest counts once, and company evidence already credited to the industry component cannot earn interest points again. Missing evidence scores 0.
 - **Education (10):** 10 if any institution matches (normalised name equality); 5 if only the degree field/area matches at the same institution family; 0 otherwise.
 - **Past company (5):** 5 if any profile experience company matches any founder experience company (normalised equality); 0 otherwise.
 
@@ -71,7 +71,7 @@ Rules: **missing information contributes 0; weights are never redistributed** wh
 ### 3.3 Output, ordering and querying
 
 - Every ranking result carries a **component-level score breakdown** (per-component points earned) — same shape as `personalisation_context.score_breakdown` (schema §8.4).
-- **Match reasons:** 2–3 concise, evidence-backed strings derived from the top-scoring components (PRODUCT_SPEC §4.3), each traceable to stored fields — never fabricated.
+- **Match reasons:** up to 3 concise, evidence-backed strings derived from the top-scoring components (PRODUCT_SPEC §4.3), each traceable to stored fields — never fabricated. Separate missing-evidence messages identify incomplete user preferences and absent or unsourced founder/company fields; these are not treated as negative matching signals.
 - **Tie-breaking is deterministic:** total score desc → skills points desc → industry points desc → `founders.full_name` asc. Same inputs always produce the same order.
 - **Search/filter/pagination** apply consistently: filters (industry, location, keyword on stored fields) run before scoring; pagination uses the deterministic order with stable offsets (`ORDER BY score DESC, …, full_name ASC`); search matches stored fields only (no fuzzy magic).
 
