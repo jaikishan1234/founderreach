@@ -1,10 +1,23 @@
 # FounderReach — Progress
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Current Status
 
-**Phase: Phases 4–5 implemented — profile onboarding, resume extraction integration, founder discovery and deterministic matching. Live Groq and end-to-end verification remain outstanding.**
+**Phase: Phases 3–5 implemented; Phase 3 contact-first enrichment updated 2026-12-07. The user reports live Groq extraction and founder discovery manually tested successfully.**
+
+## Contact-first enrichment (2026-12-07)
+
+- Added seven sourced founder contacts and companies from public founder websites, YC, Wellfound, professional hiring posts and public collaboration introductions. The dataset now has **18 companies, 27 founders, 8 public unverified contacts, 0 inferred, 0 independently verified, 19 unavailable**. Before enrichment there were 11 companies, 20 founders and 2 public addresses; a historical purpose-specific privacy-policy address was cleared, leaving one suitable existing contact. Public invitations vary in scope and older hiring posts do not establish a current vacancy.
+- Syntax validation and DNS MX checks were performed; no mailbox probing, founder emails or paid services. Every contact remains unverified. Source URLs, field support and access dates are in seed data; DATA_SOURCING.md records methods, limitations and illustrative cost assumptions.
+- Neon seed ran twice: 11 → 18 companies and 20 → 27 founders; all original IDs preserved, profile/draft/event fingerprints unchanged, no duplicate founder keys, and the second run matched the first in IDs and row fingerprints. Seed validation now supports explicitly clearing a stale address and its metadata. All 22 tests, TypeScript and ESLint passed. Temporary verification scripts were removed.
+- Remaining: the 10–15 new-contact target was not reached without lowering evidence standards; some records have limited background, public invitations may age, and no mailbox was independently verified. Actual tool cost ₹0; estimated research effort for 1,000 attempts is 83–167 hours under the stated unmeasured assumptions.
+
+## Phase 3 sourcing follow-up (2026-12-07)
+
+- Reviewed the 11 companies and 20 founders with public company, university, filing and search sources; corrected Postman education and roles, Girish Mathrubootham's title and education, Kiran Jonnalagadda's co-founder role and Dream11's outdated description. Removed unsupported skill/interest lists from 15 founders. Some older sources were inaccessible and further field-level audit remains necessary.
+- Found two public professional emails, zero inferred and zero independently mailbox-verified; 18 remain unavailable. Both contacts are unverified; one is from a historical privacy policy, and DNS MX confirms domain routing only. No founder was emailed or probed. Actual paid cost ₹0; assumptions and labor estimate are recorded in DATA_SOURCING.md.
+- Updated seed validation and explicit audited-field updates to sync corrections without resetting tables or overwriting unrelated user data. Seed run twice with ID/count and user-data fingerprints checked; 11 companies, 20 founders and existing profile remained stable, and seeded content converged on the second run. Focused validation tests passed.
 
 ## Phases 4–5 — Profile and discovery (2026-12-07)
 
@@ -40,8 +53,8 @@ Follow-up verification: implemented the five-point education-family rule (conser
 | `docs/DECISIONS.md` | ✅ Updated — 34 approved decisions (D-001…D-034), D-101…D-106 resolved, 1 open item (D-107 — service verification); rate-limit storage resolved by D-031; planning-phase completion recorded in change log |
 | `docs/PROGRESS.md` | ✅ Updated (this file) |
 | Architecture proposal | ✅ Superseded — stack/AI/schema/transport decisions approved 2026-12-05 (D-017…D-025); schema spec finalised |
-| Data sourcing (20 Indian startups) | ⏳ **Not started** — specification approved (`docs/DATA_SOURCING.md`, D-032); no records collected yet |
-| Implementation (vertical slices) | ⏳ Phases 1–5 implemented; Phase 4–5 live Groq verification and Phases 6–7 remain |
+| Data sourcing (20 Indian startups) | ⏳ 18 companies and 27 founders collected; 8 public unverified founder contacts. Further source verification remains; 20-company target not reached. |
+| Implementation (vertical slices) | ⏳ Phases 1–5 implemented; user reports live Groq and discovery manually tested. Phases 6–7 remain. |
 | Methodology doc (Google Doc) | ⏳ Not started |
 | Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not started |
 
@@ -138,8 +151,8 @@ Per `docs/IMPLEMENTATION_PLAN.md`:
 
 1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
 2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
-3. **Phase 3 — Dataset**: ✅ **done** (2026-12-07) — 11 startups, 20 founders seeded; idempotent seed script, Zod validation; all checks pass.
-4. **Phases 4–5**: profile/onboarding and discovery implemented and verified against Neon; live Groq extraction remains unverified. **Phases 6–7** (composer and outreach) not started.
+3. **Phase 3 — Dataset**: 18 startups and 27 founders seeded; source quality and contact audit recorded above. The 20-company target and further source verification remain open.
+4. **Phases 4–5**: profile/onboarding and discovery implemented and verified against Neon; user reports live Groq extraction and discovery manually tested successfully. **Phases 6–7** (composer and outreach) not started.
 5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
 
 ## Working Agreements

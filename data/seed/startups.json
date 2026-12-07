@@ -6,7 +6,11 @@
     "domain": "zerodha.com",
     "description": "India's largest retail stock and commodities broker, offering a discount-brokerage platform for stocks, derivatives, currency and mutual fund investments.",
     "industry": "Fintech",
-    "tags": ["discount brokerage", "investing", "bootstrapped"],
+    "tags": [
+      "discount brokerage",
+      "investing",
+      "bootstrapped"
+    ],
     "location": "Bengaluru, Karnataka",
     "founded_year": 2010,
     "company_stage": "Profitable / bootstrapped",
@@ -19,13 +23,21 @@
         "url": "https://zerodha.com/about",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "location", "founded_year"]
+        "supports": [
+          "description",
+          "industry",
+          "location",
+          "founded_year"
+        ]
       },
       {
         "url": "https://corpdigest.com/company/zerodha/founders",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location"]
+        "supports": [
+          "founded_year",
+          "location"
+        ]
       }
     ]
   },
@@ -36,7 +48,11 @@
     "domain": "postman.com",
     "description": "API collaboration platform for building, testing, documenting and using APIs; founded in Bengaluru in 2014 and now headquartered in San Francisco.",
     "industry": "Developer tools",
-    "tags": ["API", "dev tools", "developer experience"],
+    "tags": [
+      "API",
+      "dev tools",
+      "developer experience"
+    ],
     "location": "Bengaluru, Karnataka (founded); San Francisco, US (HQ)",
     "founded_year": 2014,
     "company_stage": "Growth stage (unicorn)",
@@ -49,13 +65,22 @@
         "url": "https://www.postman.com/company/about-postman/",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "founded_year", "location", "careers_url"]
+        "supports": [
+          "description",
+          "industry",
+          "founded_year",
+          "location",
+          "careers_url"
+        ]
       },
       {
         "url": "https://corpdigest.com/company/postman/company-history",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location"]
+        "supports": [
+          "founded_year",
+          "location"
+        ]
       }
     ]
   },
@@ -66,7 +91,11 @@
     "domain": "browserstack.com",
     "description": "Cloud-based cross-browser and mobile app testing platform that lets developers test websites and apps on real browsers and devices without maintaining local infrastructure.",
     "industry": "Developer tools / QA",
-    "tags": ["testing", "dev tools", "cloud platform"],
+    "tags": [
+      "testing",
+      "dev tools",
+      "cloud platform"
+    ],
     "location": "Mumbai, Maharashtra",
     "founded_year": 2011,
     "company_stage": "Growth stage (unicorn)",
@@ -79,19 +108,28 @@
         "url": "https://www.browserstack.com/company",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "location"
+        ]
       },
       {
         "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year"]
+        "supports": [
+          "founded_year"
+        ]
       },
       {
         "url": "https://en.wikipedia.org/wiki/BrowserStack",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location"]
+        "supports": [
+          "founded_year",
+          "location"
+        ]
       }
     ]
   },
@@ -102,7 +140,11 @@
     "domain": "razorpay.com",
     "description": "Full-stack financial and payments company powering internet business payments, banking and financial solutions (payments gateway, RazorpayX, capital, billing) in India.",
     "industry": "Fintech",
-    "tags": ["payments", "banking", "B2B SaaS"],
+    "tags": [
+      "payments",
+      "banking",
+      "B2B SaaS"
+    ],
     "location": "Bengaluru, Karnataka",
     "founded_year": 2014,
     "company_stage": "Growth stage (unicorn)",
@@ -115,13 +157,20 @@
         "url": "https://razorpay.com/newsroom/leadership-team/",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "location"
+        ]
       },
       {
         "url": "https://corpdigest.com/company/razorpay/company-history",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location"]
+        "supports": [
+          "founded_year",
+          "location"
+        ]
       }
     ]
   },
@@ -132,7 +181,11 @@
     "domain": "zoho.com",
     "description": "Bootstrapped technology company offering 50+ integrated SaaS products (Zoho CRM, Zoho Mail, Zoho One, Zoho Workplace) for businesses of all sizes; founded as AdventNet in 1996.",
     "industry": "SaaS",
-    "tags": ["SaaS suite", "bootstrapped", "business software"],
+    "tags": [
+      "SaaS suite",
+      "bootstrapped",
+      "business software"
+    ],
     "location": "Chennai, Tamil Nadu",
     "founded_year": 1996,
     "company_stage": "Mature / bootstrapped (est. 1996)",
@@ -145,19 +198,29 @@
         "url": "https://www.zoho.com/",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry"]
+        "supports": [
+          "description",
+          "industry"
+        ]
       },
       {
         "url": "https://corpdigest.com/company/zoho/founders",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location", "company_stage"]
+        "supports": [
+          "founded_year",
+          "location",
+          "company_stage"
+        ]
       },
       {
         "url": "https://en.wikipedia.org/wiki/Zoho_Corporation",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "founded_year"]
+        "supports": [
+          "description",
+          "founded_year"
+        ]
       }
     ]
   },
@@ -168,7 +231,11 @@
     "domain": "freshworks.com",
     "description": "Cloud-based customer engagement software company (Freshdesk, Freshsales, Freshservice), founded in Chennai in 2010 as Freshdesk; large Indian engineering organisation.",
     "industry": "SaaS",
-    "tags": ["customer engagement", "B2B SaaS", "ITSM"],
+    "tags": [
+      "customer engagement",
+      "B2B SaaS",
+      "ITSM"
+    ],
     "location": "Chennai, Tamil Nadu (engineering HQ); San Mateo, US (listed HQ)",
     "founded_year": 2010,
     "company_stage": "Public company (NASDAQ: FRSH)",
@@ -181,13 +248,22 @@
         "url": "https://en.wikipedia.org/wiki/Freshworks",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "founded_year", "location", "company_stage"]
+        "supports": [
+          "description",
+          "industry",
+          "founded_year",
+          "location",
+          "company_stage"
+        ]
       },
       {
         "url": "https://careers.smartrecruiters.com/Freshworks?location=Bengaluru",
         "source_type": "job_board",
         "accessed_at": "2026-12-07",
-        "supports": ["careers_url", "location"]
+        "supports": [
+          "careers_url",
+          "location"
+        ]
       }
     ]
   },
@@ -198,7 +274,11 @@
     "domain": "meesho.com",
     "description": "Social commerce and value-focused e-commerce marketplace enabling small businesses and resellers to sell across India; founded in Bengaluru in 2015 as Fashnear.",
     "industry": "E-commerce",
-    "tags": ["social commerce", "marketplace", "consumer internet"],
+    "tags": [
+      "social commerce",
+      "marketplace",
+      "consumer internet"
+    ],
     "location": "Bengaluru, Karnataka",
     "founded_year": 2015,
     "company_stage": "Growth stage (unicorn)",
@@ -211,13 +291,20 @@
         "url": "https://corpdigest.com/company/meesho/founders",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "founded_year", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "founded_year",
+          "location"
+        ]
       },
       {
         "url": "https://www.meesho.io/jobs?i=true",
         "source_type": "job_board",
         "accessed_at": "2026-12-07",
-        "supports": ["careers_url"]
+        "supports": [
+          "careers_url"
+        ]
       }
     ]
   },
@@ -228,7 +315,11 @@
     "domain": "zepto.com",
     "description": "Quick-commerce startup delivering groceries and daily essentials in about 10 minutes through a network of micro-warehouses (dark stores) across Indian cities.",
     "industry": "Quick commerce",
-    "tags": ["grocery delivery", "quick commerce", "consumer internet"],
+    "tags": [
+      "grocery delivery",
+      "quick commerce",
+      "consumer internet"
+    ],
     "location": "Mumbai, Maharashtra",
     "founded_year": 2021,
     "company_stage": "Growth stage (unicorn)",
@@ -241,19 +332,31 @@
         "url": "https://www.zepto.com/s/careers",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "careers_url"]
+        "supports": [
+          "description",
+          "industry",
+          "careers_url"
+        ]
       },
       {
         "url": "https://startupintros.com/orgs/zepto",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "founded_year", "location", "company_stage"]
+        "supports": [
+          "description",
+          "founded_year",
+          "location",
+          "company_stage"
+        ]
       },
       {
         "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "location"]
+        "supports": [
+          "founded_year",
+          "location"
+        ]
       }
     ]
   },
@@ -264,7 +367,11 @@
     "domain": "cred.co",
     "description": "Members-only fintech platform for paying credit card bills, rewarding on-time payment with perks; founded in Bengaluru in 2018 by Kunal Shah.",
     "industry": "Fintech",
-    "tags": ["credit cards", "payments", "consumer fintech"],
+    "tags": [
+      "credit cards",
+      "payments",
+      "consumer fintech"
+    ],
     "location": "Bengaluru, Karnataka",
     "founded_year": 2018,
     "company_stage": "Growth stage (unicorn)",
@@ -277,13 +384,21 @@
         "url": "https://zpage.in/startups/cred",
         "source_type": "startup_directory",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "founded_year", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "founded_year",
+          "location"
+        ]
       },
       {
         "url": "https://en.wikipedia.org/wiki/CRED",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "founded_year"]
+        "supports": [
+          "description",
+          "founded_year"
+        ]
       }
     ]
   },
@@ -292,9 +407,13 @@
     "slug": "dream11",
     "website_url": "https://www.dream11.com/",
     "domain": "dream11.com",
-    "description": "India's largest real-money fantasy sports platform (cricket, football, basketball), founded in Mumbai in 2008.",
+    "description": "Indian sports entertainment platform offering creator-led content and free-to-play fantasy sports; founded in Mumbai in 2008.",
     "industry": "Fantasy sports / gaming",
-    "tags": ["fantasy sports", "gaming", "consumer internet"],
+    "tags": [
+      "fantasy sports",
+      "gaming",
+      "consumer internet"
+    ],
     "location": "Mumbai, Maharashtra",
     "founded_year": 2008,
     "company_stage": "Growth stage (unicorn)",
@@ -307,8 +426,26 @@
         "url": "https://en.wikipedia.org/wiki/Dream11",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "founded_year", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "founded_year",
+          "location"
+        ]
+      },
+      {
+        "url": "https://www.dot.gov.in/static/uploads/2026/03/7277ecc3a5152baf3468f0caa143ebb5.pdf",
+        "source_type": "other",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "description",
+          "industry"
+        ]
       }
+    ],
+    "audit_update_fields": [
+      "description",
+      "source_urls"
     ]
   },
   {
@@ -318,7 +455,11 @@
     "domain": "hasgeek.com",
     "description": "Bangalore-based tech community organiser running conferences and workshops for developers and product people, and operating the hasjob startup job board; founded 2010.",
     "industry": "Tech community / events",
-    "tags": ["developer community", "events", "job board"],
+    "tags": [
+      "developer community",
+      "events",
+      "job board"
+    ],
     "location": "Bengaluru, Karnataka",
     "founded_year": 2010,
     "company_stage": "Early-stage / small company",
@@ -331,13 +472,278 @@
         "url": "https://hasjob.co",
         "source_type": "official_website",
         "accessed_at": "2026-12-07",
-        "supports": ["description", "industry", "careers_url", "location"]
+        "supports": [
+          "description",
+          "industry",
+          "careers_url",
+          "location"
+        ]
       },
       {
         "url": "https://www.forbesindia.com/blog/enterprise/hasgeek-blurs-the-line-between-writing-code-and-hosting-events-267795.html",
         "source_type": "news_article",
         "accessed_at": "2026-12-07",
-        "supports": ["founded_year", "description"]
+        "supports": [
+          "founded_year",
+          "description"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Agnost AI",
+    "slug": "agnost-ai",
+    "website_url": "https://agnost.ai/",
+    "domain": "agnost.ai",
+    "description": "Builds evaluation and observability tools for AI agents.",
+    "industry": "Artificial Intelligence",
+    "tags": [
+      "AI agents",
+      "developer tools"
+    ],
+    "location": "Bengaluru, India (operations); San Francisco, US (headquarters)",
+    "founded_year": 2025,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://www.ycombinator.com/companies/agnost-ai",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "industry",
+          "location",
+          "founded_year"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/posts/shubhampalriwala_agnost-ai-blr-mixer-luma-activity-7472225790005313537-_C-h",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "location"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jurisphere AI",
+    "slug": "jurisphere-ai",
+    "website_url": "https://www.jurisphere.ai/",
+    "domain": "jurisphere.ai",
+    "description": "Builds AI tools for legal research, document review and drafting.",
+    "industry": "Legal technology",
+    "tags": [
+      "AI",
+      "SaaS",
+      "legal technology"
+    ],
+    "location": "Bengaluru, India",
+    "founded_year": 2024,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://www.jurisphere.ai/blog/jurisphere-raises-2-2-million-to-build-outcome-based-legal-ai-platform/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "location",
+          "founded_year"
+        ]
+      },
+      {
+        "url": "https://sumit-ghosh.com/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "description"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SynSphere Technologies",
+    "slug": "synsphere-technologies",
+    "website_url": "https://synsphere.in/",
+    "domain": "synsphere.in",
+    "description": "Early-stage technology firm offering AI, data analytics and software development solutions.",
+    "industry": "Software development",
+    "tags": [
+      "AI",
+      "machine learning",
+      "software"
+    ],
+    "location": "Bengaluru, India",
+    "founded_year": null,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://co-founders-hub.co.in/introductions?intent=startup",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "industry",
+          "location"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "BizNeuro AI",
+    "slug": "bizneuro-ai",
+    "website_url": "https://bizneuro.ai/",
+    "domain": "bizneuro.ai",
+    "description": "Builds enterprise AI infrastructure and decision intelligence solutions.",
+    "industry": "Artificial Intelligence",
+    "tags": [
+      "enterprise AI",
+      "machine learning"
+    ],
+    "location": "Delhi NCR, India",
+    "founded_year": null,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://www.linkedin.com/posts/activity-7473210007522746368-AKAa",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "location"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GrowthSchool",
+    "slug": "growthschool",
+    "website_url": "https://growthschool.io/",
+    "domain": "growthschool.io",
+    "description": "Education technology company offering professional upskilling programmes, including AI.",
+    "industry": "Education technology",
+    "tags": [
+      "education",
+      "AI",
+      "professional development"
+    ],
+    "location": "Bengaluru, India",
+    "founded_year": 2021,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://tal.club/meet/vaibhav-sisinty",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "location",
+          "founded_year"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stibe Labs",
+    "slug": "stibe-labs",
+    "website_url": "https://stibe.in/",
+    "domain": "stibe.in",
+    "description": "Software company providing digital transformation and intelligent automation services.",
+    "industry": "Software development",
+    "tags": [
+      "AI",
+      "SaaS",
+      "software"
+    ],
+    "location": "Kochi, Kerala, India",
+    "founded_year": 2025,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://in.linkedin.com/company/stibe",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "industry",
+          "location",
+          "founded_year"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chronon",
+    "slug": "chronon",
+    "website_url": "https://chronon.co.in/",
+    "domain": "chronon.co.in",
+    "description": "AI-native enterprise software for business finance and non-payroll spend workflows.",
+    "industry": "Financial technology",
+    "tags": [
+      "AI",
+      "fintech",
+      "SaaS"
+    ],
+    "location": "Bengaluru, India",
+    "founded_year": 2024,
+    "company_stage": null,
+    "company_size": null,
+    "linkedin_url": null,
+    "careers_url": null,
+    "logo_url": null,
+    "source_urls": [
+      {
+        "url": "https://in.linkedin.com/company/chronon-tech-ai",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "location",
+          "founded_year"
+        ]
+      },
+      {
+        "url": "https://wellfound.com/company/chronon",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "name",
+          "description",
+          "industry",
+          "location"
+        ]
       }
     ]
   }

@@ -1,10 +1,10 @@
 // Idempotent seed script for startups and founders (docs/DATA_SOURCING.md §5).
-// Validates seed JSON, upserts into Neon via Drizzle on unique keys (D-002: idempotent, safe to re-run).
+// Validates seed JSON and inserts missing rows or applies explicit audited-field updates.
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { config as loadDotenv } from "@dotenvx/dotenvx";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getDb } from "@/db/index";
 import { startups, founders } from "@/db/schema/index";
 import { startupsFileSchema, foundersFileSchema } from "@/lib/seed-schema";
@@ -53,7 +53,11 @@ async function main() {
 
     if (existing.length > 0) {
       slugToId.set(s.slug!, existing[0]!.id);
-      console.log(`  • ${s.name} (${s.slug}) already exists — skipped`);
+      const update: Partial<typeof startups.$inferInsert> = {};
+      if (s.audit_update_fields.includes("description")) update.description = s.description!;
+      if (s.audit_update_fields.includes("source_urls")) update.sourceUrls = s.source_urls;
+      if (Object.keys(update).length) await db.update(startups).set(update).where(eq(startups.id, existing[0]!.id));
+      console.log(`  • ${s.name} (${s.slug}) already exists — ${Object.keys(update).length ? "audited fields applied" : "skipped"}`);
       continue;
     }
 
@@ -100,7 +104,17 @@ async function main() {
       .limit(1);
 
     if (existingFounder.length > 0) {
-      console.log(`  • ${f.full_name} (${f.startup_slug}) already exists — skipped`);
+      const update: Partial<typeof founders.$inferInsert> = {};
+      if (f.audit_update_fields.includes("role")) update.role = f.role;
+      if (f.audit_update_fields.includes("title")) update.headline = f.title;
+      if (f.audit_update_fields.includes("education")) update.education = f.education;
+      if (f.audit_update_fields.includes("experience")) update.experience = f.experience;
+      if (f.audit_update_fields.includes("skills")) update.skills = f.skills;
+      if (f.audit_update_fields.includes("interests")) update.interests = f.interests;
+      if (f.audit_update_fields.includes("source_urls")) update.sourceUrls = f.source_urls;
+      if (f.audit_update_fields.includes("email")) Object.assign(update,{ email:f.email, emailSourceType:f.email_source_type, emailSourceUrl:f.email_source_url, emailVerificationStatus:f.email_verification_status, emailVerificationMethod:f.email_verification_method, emailCheckedAt:f.email_checked_at ? new Date(f.email_checked_at) : null });
+      if (Object.keys(update).length) await db.update(founders).set(update).where(eq(founders.id, existingFounder[0]!.id));
+      console.log(`  • ${f.full_name} (${f.startup_slug}) already exists — ${Object.keys(update).length ? "audited fields applied" : "skipped"}`);
       continue;
     }
 
@@ -111,13 +125,16 @@ async function main() {
       role: f.role,
       headline: f.title,
       education: f.education ?? [],
-      experience: [],
+      experience: f.experience,
       skills: f.skills ?? [],
       interests: f.interests ?? [],
       // No fabricated emails: everything stays unverified until an actual source or check exists.
-      email: null,
-      emailSourceType: "unknown",
-      emailVerificationStatus: "unverified",
+      email: f.email ?? null,
+      emailSourceType: f.email_source_type ?? "unknown",
+      emailSourceUrl: f.email_source_url ?? null,
+      emailVerificationStatus: f.email_verification_status ?? "unverified",
+      emailVerificationMethod: f.email_verification_method ?? null,
+      emailCheckedAt: f.email_checked_at ? new Date(f.email_checked_at) : null,
       sourceUrls: f.source_urls,
       lastVerifiedAt: new Date(),
     });
@@ -127,8 +144,8 @@ async function main() {
   }
 
   console.log("\n=== Seed summary ===");
-  console.log(`Startups: ${insertedStartups} inserted, ${seedStartups.length - insertedStartups} skipped (already exist)`);
-  console.log(`Founders: ${insertedFounders} inserted, ${seedFounders.length - insertedFounders} skipped (already exist)`);
+  console.log(`Startups: ${insertedStartups} inserted, ${seedStartups.length - insertedStartups} existing`);
+  console.log(`Founders: ${insertedFounders} inserted, ${seedFounders.length - insertedFounders} existing`);
   console.log("✓ Seed complete (idempotent — safe to re-run).");
 }
 

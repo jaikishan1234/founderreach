@@ -34,6 +34,7 @@ export const startupSchema = z.object({
   careers_url: z.string().url().nullable(),
   logo_url: z.string().url().nullable(),
   source_urls: z.array(sourceUrlSchema).min(1),
+  audit_update_fields: z.array(z.enum(["description", "source_urls"])).optional().default([]),
 });
 
 export const founderSchema = z.object({
@@ -44,7 +45,20 @@ export const founderSchema = z.object({
   education: z.array(educationEntrySchema).optional().default([]),
   skills: z.array(z.string()).optional().default([]),
   interests: z.array(z.string()).optional().default([]),
+  experience: z.array(z.object({company:z.string().min(1),role:z.string().optional(),summary:z.string().optional()})).optional().default([]),
+  email: z.string().trim().toLowerCase().email().max(254).nullable().optional(),
+  email_source_type: z.enum(["public", "inferred", "unknown"]).optional(),
+  email_source_url: z.string().url().nullable().optional(),
+  email_verification_status: z.enum(["unverified", "valid", "invalid", "catch_all", "unknown"]).optional(),
+  email_verification_method: z.string().max(100).nullable().optional(),
+  email_checked_at: z.iso.datetime().nullable().optional(),
+  audit_update_fields: z.array(z.enum(["role", "title", "education", "experience", "skills", "interests", "source_urls", "email"])).optional().default([]),
   source_urls: z.array(sourceUrlSchema).min(1),
+}).superRefine((f,ctx) => {
+  if (f.email && (!f.email_source_url || !f.email_source_type || f.email_source_type === "unknown")) ctx.addIssue({code:"custom",message:"An email requires a public or inferred source and source URL",path:["email"]});
+  if (f.email_source_type === "inferred" && f.email_verification_status === "valid") ctx.addIssue({code:"custom",message:"Inferred addresses cannot be marked valid",path:["email_verification_status"]});
+  if (f.audit_update_fields.includes("email") && f.email === undefined) ctx.addIssue({code:"custom",message:"Email updates require a sourced address or explicit null",path:["email"]});
+  if (f.audit_update_fields.includes("email") && f.email === null && (f.email_source_type !== "unknown" || f.email_source_url != null || f.email_verification_status !== "unknown" || f.email_verification_method != null || f.email_checked_at != null)) ctx.addIssue({code:"custom",message:"Clearing an email requires unknown status and cleared metadata",path:["email"]});
 });
 
 export const startupsFileSchema = z.array(startupSchema).min(1);

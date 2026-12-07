@@ -50,26 +50,18 @@
     "title": "CEO",
     "education": [
       {
+        "institution": "BITS Pilani, K. K. Birla Goa Campus",
         "credential_name": "B.E.",
-        "field": "Computer Science",
-        "institution": "IIT Roorkee",
+        "field": "Electrical and Electronics",
         "provenance": {
-          "url": "https://www.thefoundernation.com/postman-founder",
-          "source_type": "startup_directory",
+          "url": "https://www.bits-goa.ac.in/files/ANNUAL-REPORT/Annual-Report-2021.pdf",
+          "source_type": "official_website",
           "accessed_at": "2026-12-07"
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "API development",
-      "product management"
-    ],
-    "interests": [
-      "API design",
-      "developer tools",
-      "side projects"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.postman.com/company/about-postman/",
@@ -81,17 +73,42 @@
         ]
       },
       {
-        "url": "https://www.thefoundernation.com/postman-founder",
-        "source_type": "startup_directory",
+        "url": "https://www.postman.com/company/press-media/",
+        "source_type": "official_website",
         "accessed_at": "2026-12-07",
         "supports": [
           "full_name",
           "role",
           "title",
+          "experience"
+        ]
+      },
+      {
+        "url": "https://www.bits-goa.ac.in/files/ANNUAL-REPORT/Annual-Report-2021.pdf",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
           "education",
-          "skills"
+          "experience"
         ]
       }
+    ],
+    "experience": [
+      {
+        "company": "Yahoo",
+        "role": "Engineering"
+      },
+      {
+        "company": "TeliportMe",
+        "role": "Founder"
+      }
+    ],
+    "audit_update_fields": [
+      "education",
+      "experience",
+      "source_urls",
+      "skills",
+      "interests"
     ]
   },
   {
@@ -101,25 +118,28 @@
     "title": "CTO",
     "education": [
       {
-        "credential_name": "B.Tech",
+        "institution": "Netaji Subhas University of Technology",
+        "credential_name": "B.E.",
         "field": "Computer Science",
-        "institution": "Netaji Subhas University of Technology (formerly NSIT), Delhi",
         "provenance": {
-          "url": "https://www.thefoundernation.com/ankit-sobti-postman-founder",
+          "url": "https://www.crunchbase.com/person/ankit-sobti",
           "source_type": "startup_directory",
+          "accessed_at": "2026-12-07"
+        }
+      },
+      {
+        "institution": "Indian School of Business",
+        "credential_name": "M.B.A.",
+        "field": "",
+        "provenance": {
+          "url": "https://www.postman.com/company/press-media/",
+          "source_type": "official_website",
           "accessed_at": "2026-12-07"
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "distributed systems",
-      "API platforms"
-    ],
-    "interests": [
-      "API architecture",
-      "developer experience"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.postman.com/jp/company/press-media",
@@ -131,44 +151,73 @@
         ]
       },
       {
-        "url": "https://www.thefoundernation.com/ankit-sobti-postman-founder",
-        "source_type": "startup_directory",
+        "url": "https://www.postman.com/company/press-media/",
+        "source_type": "official_website",
         "accessed_at": "2026-12-07",
         "supports": [
           "full_name",
           "role",
           "title",
+          "education",
+          "experience"
+        ]
+      },
+      {
+        "url": "https://www.crunchbase.com/person/ankit-sobti",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
           "education"
         ]
       }
+    ],
+    "experience": [
+      {
+        "company": "Adobe",
+        "role": "Engineering"
+      },
+      {
+        "company": "Yahoo",
+        "role": "Engineering"
+      }
+    ],
+    "audit_update_fields": [
+      "education",
+      "experience",
+      "source_urls",
+      "skills",
+      "interests"
     ]
   },
   {
     "startup_slug": "postman",
     "full_name": "Abhijit Kane",
     "role": "Co-founder",
-    "title": "Chief Product Officer",
+    "title": "Product Architect",
     "education": [
       {
+        "institution": "BITS Pilani, Hyderabad Campus",
         "credential_name": "B.E.",
-        "field": "Engineering",
-        "institution": "BITS Pilani",
+        "field": "Computer Science",
         "provenance": {
-          "url": "https://www.thefoundernation.com/abhijit-kane-postman-founder",
-          "source_type": "startup_directory",
+          "url": "https://ikac.bits-pilani.ac.in/NAAC-SSR_2018-19_2022-23/Criteria_7/7.2.1/721_Best_Practices.pdf",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      },
+      {
+        "institution": "BITS Pilani, Hyderabad Campus",
+        "credential_name": "M.Sc.",
+        "field": "Economics",
+        "provenance": {
+          "url": "https://ikac.bits-pilani.ac.in/NAAC-SSR_2018-19_2022-23/Criteria_7/7.2.1/721_Best_Practices.pdf",
+          "source_type": "official_website",
           "accessed_at": "2026-12-07"
         }
       }
     ],
-    "skills": [
-      "product strategy",
-      "software development",
-      "API platforms"
-    ],
-    "interests": [
-      "product design",
-      "developer tools"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://blog.postman.com/postman-livestream-ama-co-founder-abhijit-kane",
@@ -181,13 +230,48 @@
         ]
       },
       {
-        "url": "https://www.thefoundernation.com/abhijit-kane-postman-founder",
-        "source_type": "startup_directory",
+        "url": "https://www.postman.com/company/press-media/",
+        "source_type": "official_website",
         "accessed_at": "2026-12-07",
         "supports": [
-          "education"
+          "full_name",
+          "role",
+          "title",
+          "education",
+          "experience"
+        ]
+      },
+      {
+        "url": "https://ikac.bits-pilani.ac.in/NAAC-SSR_2018-19_2022-23/Criteria_7/7.2.1/721_Best_Practices.pdf",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education",
+          "experience"
         ]
       }
+    ],
+    "experience": [
+      {
+        "company": "Adobe",
+        "role": "Software engineering"
+      },
+      {
+        "company": "Walmart",
+        "role": "Software engineering"
+      },
+      {
+        "company": "TeliportMe",
+        "role": "Software engineering"
+      }
+    ],
+    "audit_update_fields": [
+      "title",
+      "education",
+      "experience",
+      "source_urls",
+      "skills",
+      "interests"
     ]
   },
   {
@@ -207,16 +291,8 @@
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "cloud testing",
-      "startup building"
-    ],
-    "interests": [
-      "developer tools",
-      "testing infrastructure",
-      "educational giving"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.browserstack.com/company/leadership/ritesh-arora",
@@ -239,6 +315,10 @@
           "title"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -258,15 +338,8 @@
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "cloud infrastructure",
-      "distributed systems"
-    ],
-    "interests": [
-      "testing tools",
-      "developer platforms"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.browserstack.com/company/leadership/nakul-aggarwal",
@@ -279,6 +352,17 @@
           "education"
         ]
       }
+    ],
+    "email": null,
+    "email_source_type": "unknown",
+    "email_source_url": null,
+    "email_verification_status": "unknown",
+    "email_verification_method": null,
+    "email_checked_at": null,
+    "audit_update_fields": [
+      "email",
+      "skills",
+      "interests"
     ]
   },
   {
@@ -298,16 +382,8 @@
         }
       }
     ],
-    "skills": [
-      "fintech",
-      "product strategy",
-      "business development"
-    ],
-    "interests": [
-      "payments",
-      "financial inclusion",
-      "entrepreneurship"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://razorpay.com/newsroom/leadership-team/",
@@ -327,6 +403,10 @@
           "education"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -346,15 +426,8 @@
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "fintech",
-      "technology strategy"
-    ],
-    "interests": [
-      "payments infrastructure",
-      "startup building"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://razorpay.com/newsroom/leadership-team/",
@@ -373,6 +446,34 @@
         "supports": [
           "education"
         ]
+      },
+      {
+        "url": "https://d6xcmfyh68wv8.cloudfront.net/newsroom-content/uploads/2025/01/Shashank-Kumar_MD-Co-Founder-Razorpay.docx-7-1.pdf",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "role",
+          "experience"
+        ]
+      }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests",
+      "email",
+      "experience",
+      "source_urls"
+    ],
+    "email": "shashank@razorpay.com",
+    "email_source_type": "public",
+    "email_source_url": "https://shashankkr.com/",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional site; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:30:00Z",
+    "experience": [
+      {
+        "company": "Microsoft",
+        "role": "Software Developer"
       }
     ]
   },
@@ -413,16 +514,8 @@
         }
       }
     ],
-    "skills": [
-      "software architecture",
-      "R&D strategy",
-      "bootstrapped growth",
-      "product design"
-    ],
-    "interests": [
-      "rural technology",
-      "science education"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.zoho.com/",
@@ -453,6 +546,10 @@
           "role"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -476,38 +573,31 @@
     "startup_slug": "freshworks",
     "full_name": "Girish Mathrubootham",
     "role": "Founder",
-    "title": "Founder & Executive Chairman (former CEO)",
+    "title": "Founder; former CEO and executive chairman",
     "education": [
       {
-        "credential_name": "M.B.A.",
-        "institution": "University of San Francisco",
-        "field": "Business Administration",
+        "institution": "Shanmugha Arts, Science, Technology and Research Academy",
+        "credential_name": "B.E.",
+        "field": "Electrical and Electronics",
         "provenance": {
-          "url": "https://en.wikipedia.org/wiki/Freshworks",
-          "source_type": "news_article",
+          "url": "https://materials.proxyvote.com/default.aspx?docHostID=v%2FV67BkTA%2FPieeju8pnEvlNup%2F18EKLY0I3ajQVCW60%3D&encr=Y",
+          "source_type": "other",
           "accessed_at": "2026-12-07"
         }
       },
       {
-        "credential_name": "B.E.",
-        "field": "Computer Science",
-        "institution": "University of Madras (Madras Institute of Technology)",
+        "institution": "University of Madras",
+        "credential_name": "M.B.A.",
+        "field": "Business Administration",
         "provenance": {
-          "url": "https://en.wikipedia.org/wiki/Freshworks",
-          "source_type": "news_article",
+          "url": "https://materials.proxyvote.com/default.aspx?docHostID=v%2FV67BkTA%2FPieeju8pnEvlNup%2F18EKLY0I3ajQVCW60%3D&encr=Y",
+          "source_type": "other",
           "accessed_at": "2026-12-07"
         }
       }
     ],
-    "skills": [
-      "SaaS product strategy",
-      "customer engagement software",
-      "company building"
-    ],
-    "interests": [
-      "VC investing",
-      "SaaS innovation"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://en.wikipedia.org/wiki/Freshworks",
@@ -519,7 +609,31 @@
           "title",
           "education"
         ]
+      },
+      {
+        "url": "https://ir.freshworks.com/static-files/88af4495-6d67-4efb-bf11-4ae23f60f9ad",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "title",
+          "role"
+        ]
+      },
+      {
+        "url": "https://materials.proxyvote.com/default.aspx?docHostID=v%2FV67BkTA%2FPieeju8pnEvlNup%2F18EKLY0I3ajQVCW60%3D&encr=Y",
+        "source_type": "other",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education"
+        ]
       }
+    ],
+    "audit_update_fields": [
+      "title",
+      "education",
+      "source_urls",
+      "skills",
+      "interests"
     ]
   },
   {
@@ -539,15 +653,8 @@
         }
       }
     ],
-    "skills": [
-      "e-commerce strategy",
-      "product management",
-      "business development"
-    ],
-    "interests": [
-      "social commerce",
-      "value e-commerce"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://corpdigest.com/company/meesho/founders",
@@ -568,6 +675,10 @@
           "education"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -587,15 +698,8 @@
         }
       }
     ],
-    "skills": [
-      "software engineering",
-      "engineering management",
-      "e-commerce platforms"
-    ],
-    "interests": [
-      "social commerce",
-      "engineering culture"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://startuptalky.com/sanjeev-barnwal-success-story",
@@ -616,6 +720,10 @@
           "education"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -623,27 +731,9 @@
     "full_name": "Aadit Palicha",
     "role": "Co-founder",
     "title": "CEO",
-    "education": [
-      {
-        "credential_name": "Stanford University",
-        "field": "Computer Science (dropped out)",
-        "institution": "Stanford University",
-        "provenance": {
-          "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
-          "source_type": "news_article",
-          "accessed_at": "2026-12-07"
-        }
-      }
-    ],
-    "skills": [
-      "product strategy",
-      "quick commerce",
-      "operations"
-    ],
-    "interests": [
-      "grocery delivery",
-      "logistics innovation"
-    ],
+    "education": [],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://startupintros.com/orgs/zepto",
@@ -663,6 +753,11 @@
           "education"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests",
+      "education"
     ]
   },
   {
@@ -670,27 +765,9 @@
     "full_name": "Kaivalya Vohra",
     "role": "Co-founder",
     "title": "Co-founder (CTO)",
-    "education": [
-      {
-        "credential_name": "Stanford University",
-        "field": "Computer Science (dropped out)",
-        "institution": "Stanford University",
-        "provenance": {
-          "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
-          "source_type": "news_article",
-          "accessed_at": "2026-12-07"
-        }
-      }
-    ],
-    "skills": [
-      "technology",
-      "operations",
-      "quick commerce"
-    ],
-    "interests": [
-      "quick commerce",
-      "engineering"
-    ],
+    "education": [],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://startupintros.com/orgs/zepto",
@@ -710,6 +787,11 @@
           "education"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests",
+      "education"
     ]
   },
   {
@@ -717,16 +799,8 @@
     "full_name": "Kunal Shah",
     "role": "Founder",
     "title": "Founder",
-    "skills": [
-      "payments",
-      "consumer internet",
-      "product strategy"
-    ],
-    "interests": [
-      "fintech",
-      "credit scoring",
-      "innovation"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://zpage.in/startups/cred",
@@ -737,6 +811,10 @@
           "role"
         ]
       }
+    ],
+    "audit_update_fields": [
+      "skills",
+      "interests"
     ]
   },
   {
@@ -776,18 +854,10 @@
   {
     "startup_slug": "hasgeek",
     "full_name": "Kiran Jonnalagadda",
-    "role": "Founder",
+    "role": "Co-founder",
     "title": "Founder",
-    "skills": [
-      "developer community",
-      "event organizing",
-      "web development"
-    ],
-    "interests": [
-      "technology conferences",
-      "developer community",
-      "Python"
-    ],
+    "skills": [],
+    "interests": [],
     "source_urls": [
       {
         "url": "https://www.forbesindia.com/blog/enterprise/hasgeek-blurs-the-line-between-writing-code-and-hosting-events-267795.html",
@@ -795,6 +865,376 @@
         "accessed_at": "2026-12-07",
         "supports": [
           "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://hasgeek.com/jace/in/projects",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      }
+    ],
+    "audit_update_fields": [
+      "role",
+      "source_urls",
+      "skills",
+      "interests"
+    ]
+  },
+  {
+    "startup_slug": "agnost-ai",
+    "full_name": "Shubham Palriwala",
+    "role": "Co-founder and CEO",
+    "title": "Co-founder and CEO",
+    "education": [],
+    "experience": [
+      {
+        "company": "Cisco",
+        "summary": "Engineering experience"
+      },
+      {
+        "company": "Formbricks",
+        "summary": "Engineering experience"
+      }
+    ],
+    "skills": [
+      "Software engineering",
+      "Open source"
+    ],
+    "interests": [
+      "AI agents"
+    ],
+    "email": "shubham@agnost.ai",
+    "email_source_type": "public",
+    "email_source_url": "https://www.linkedin.com/posts/shubhampalriwala_were-hiring-our-first-growth-engineer-at-activity-7459079663693328386-xG6p",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://www.ycombinator.com/companies/agnost-ai",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "experience",
+          "skills",
+          "interests"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/posts/shubhampalriwala_were-hiring-our-first-growth-engineer-at-activity-7459079663693328386-xG6p",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "email"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "jurisphere-ai",
+    "full_name": "Sumit Ghosh",
+    "role": "Co-founder and CTO",
+    "title": "Co-founder and CTO",
+    "education": [
+      {
+        "institution": "Indian Institute of Technology Delhi",
+        "credential_name": "Integrated B.Tech and M.Tech",
+        "field": "Computer Science",
+        "provenance": {
+          "url": "https://sumit-ghosh.com/files/resume-ai-product-engineer.pdf",
+          "source_type": "official_website",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Python",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "interests": [
+      "AI",
+      "Software engineering"
+    ],
+    "email": "sumit@sumit-ghosh.com",
+    "email_source_type": "public",
+    "email_source_url": "https://sumit-ghosh.com/",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://sumit-ghosh.com/",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "email",
+          "interests"
+        ]
+      },
+      {
+        "url": "https://sumit-ghosh.com/files/resume-ai-product-engineer.pdf",
+        "source_type": "official_website",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "education",
+          "skills"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "synsphere-technologies",
+    "full_name": "Srushti Reddy V",
+    "role": "Co-founder and CTO",
+    "title": "Co-founder and CTO",
+    "education": [],
+    "experience": [],
+    "skills": [
+      "Machine learning",
+      "Data analysis"
+    ],
+    "interests": [
+      "AI",
+      "Technology collaborations"
+    ],
+    "email": "srushtirv@synsphere.in",
+    "email_source_type": "public",
+    "email_source_url": "https://co-founders-hub.co.in/introductions?intent=contribute",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://co-founders-hub.co.in/introductions?intent=contribute",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "role",
+          "email",
+          "interests"
+        ]
+      },
+      {
+        "url": "https://in.linkedin.com/in/srushti-reddy-v-068135263",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "skills"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "bizneuro-ai",
+    "full_name": "Manish Gupta",
+    "role": "Founder and CEO",
+    "title": "Founder and CEO",
+    "education": [
+      {
+        "institution": "Indian Institute of Technology Delhi",
+        "credential_name": "PhD",
+        "field": "Mathematics",
+        "provenance": {
+          "url": "https://in.linkedin.com/in/manish-gupta-phd-aiexpert",
+          "source_type": "social_media",
+          "accessed_at": "2026-12-07"
+        }
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Machine learning",
+      "Predictive analytics"
+    ],
+    "interests": [
+      "Enterprise AI"
+    ],
+    "email": "manish@bizneuro.ai",
+    "email_source_type": "public",
+    "email_source_url": "https://www.linkedin.com/posts/activity-7473210007522746368-AKAa",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://in.linkedin.com/in/manish-gupta-phd-aiexpert",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "education",
+          "skills"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/posts/activity-7473210007522746368-AKAa",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "email",
+          "interests"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "growthschool",
+    "full_name": "Vaibhav Sisinty",
+    "role": "Founder",
+    "title": "Founder",
+    "education": [],
+    "experience": [
+      {
+        "company": "Uber",
+        "summary": "Marketing and growth"
+      },
+      {
+        "company": "Klook",
+        "summary": "Led India and Middle East business"
+      }
+    ],
+    "skills": [
+      "Growth marketing"
+    ],
+    "interests": [
+      "AI",
+      "Professional education"
+    ],
+    "email": "v@growthschool.io",
+    "email_source_type": "public",
+    "email_source_url": "https://tal.club/meet/vaibhav-sisinty",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://tal.club/meet/vaibhav-sisinty",
+        "source_type": "startup_directory",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "email",
+          "experience",
+          "skills",
+          "interests"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "stibe-labs",
+    "full_name": "Tishnu Thankappan",
+    "role": "Founder and Managing Director",
+    "title": "Founder and Managing Director",
+    "education": [],
+    "experience": [],
+    "skills": [],
+    "interests": [
+      "Technology partnerships"
+    ],
+    "email": "tishnu@stibe.in",
+    "email_source_type": "public",
+    "email_source_url": "https://www.linkedin.com/posts/chinujohnson_itprojects-vendorpartnership-businesspartnership-activity-7505927271405260800-Ixsq",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:43:45Z",
+    "source_urls": [
+      {
+        "url": "https://in.linkedin.com/in/tishnu",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/posts/chinujohnson_itprojects-vendorpartnership-businesspartnership-activity-7505927271405260800-Ixsq",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "email",
+          "interests"
+        ]
+      },
+      {
+        "url": "https://www.linkedin.com/posts/pramod-gaikwad-cto_usa-usbusiness-businesspartnership-activity-7505916449690046464-07I1",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "role"
+        ]
+      }
+    ]
+  },
+  {
+    "startup_slug": "chronon",
+    "full_name": "Pradeep Chhabria",
+    "role": "Founder",
+    "title": "Founder",
+    "education": [],
+    "experience": [
+      {
+        "company": "CashFlo",
+        "summary": "Built finance and fintech products"
+      },
+      {
+        "company": "Zeta Suite",
+        "summary": "Built finance and fintech products"
+      },
+      {
+        "company": "Swiggy",
+        "summary": "Led product"
+      }
+    ],
+    "skills": [
+      "Product management",
+      "Financial technology"
+    ],
+    "interests": [
+      "AI",
+      "Finance automation"
+    ],
+    "email": "pradeep@chronon.co.in",
+    "email_source_type": "public",
+    "email_source_url": "https://in.linkedin.com/in/pradeepchhabria",
+    "email_verification_status": "unverified",
+    "email_verification_method": "Public professional contact; DNS MX only; mailbox unverified",
+    "email_checked_at": "2026-12-07T05:49:49Z",
+    "audit_update_fields": ["email"],
+    "source_urls": [
+      {
+        "url": "https://in.linkedin.com/in/pradeepchhabria",
+        "source_type": "social_media",
+        "accessed_at": "2026-12-07",
+        "supports": [
+          "full_name",
+          "role",
+          "email",
+          "experience",
+          "skills",
+          "interests"
+        ]
+      },
+      {
+        "url": "https://wellfound.com/jobs/3305073-founding-engineer",
+        "source_type": "job_board",
+        "accessed_at": "2026-12-07",
+        "supports": [
           "role"
         ]
       }
