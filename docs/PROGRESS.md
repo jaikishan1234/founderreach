@@ -4,7 +4,16 @@ Last updated: 2026-12-07
 
 ## Current Status
 
-**Phase: Phases 3–8 implemented. The user reports live Groq extraction, founder discovery and a genuine restricted SMTP test manually tested successfully.**
+**Current status: application deployed; README and submission methodology prepared. The user reports production authentication working, live Groq extraction and founder discovery working, and a genuine restricted SMTP test delivered during local testing. A public Google Doc and final form submission have not been verified or created in this documentation pass.**
+
+## Phase 10 — Submission documentation (2026-12-07)
+
+- Replaced the scaffold README with setup, environment, architecture, seed data, test, security and limitation details. Prepared [METHODOLOGY.md](METHODOLOGY.md) with the nine assignment headings and evidence-backed sourcing, matching, AI, delivery and cost explanations.
+- The seed files contain 18 companies, 27 founders, 8 publicly documented unverified addresses, 0 inferred addresses, 0 independently verified mailboxes and 19 unavailable addresses. The documented research tool expenditure is ₹0; the 1,000-founder labour estimate is illustrative, not timed, and independent verification costs are unknown.
+- The [deployed application](https://founderreach.vercel.app) and [repository](https://github.com/jaikishan1234/founderreach) links are user-provided. Production authentication and local genuine test delivery are user-reported; no new deployment, SMTP send, migrations, database writes or external research were performed in this documentation pass.
+- The assignment asks for a **separate Google Doc open to anyone with the link**. The Markdown methodology is ready to copy into one, but no Google Doc has been created or shared and no Tally submission is claimed. Confirm link access, fill in personal details and actual hours, and submit before the stated deadline.
+
+Earlier dated phase entries below record the state at the time and may describe issues since resolved; this current-status section supersedes them.
 
 ## Phase 8 — Visual redesign (2026-12-07)
 
@@ -64,7 +73,7 @@ Follow-up verification: implemented the five-point education-family rule (conser
 |-------|--------|
 | Assignment brief analysed | ✅ Done (`reference/ASSIGNMENT_BRIEF.pdf`, all 5 pages) |
 | Requirements analysis presented & approved | ✅ Done (corrections incorporated) |
-| Major technology selections approved | ✅ Done (D-017…D-023 in DECISIONS.md — Next.js/TS, Tailwind + shadcn/ui + Lucide, Neon Postgres + Drizzle, Zod, Groq free-tier API, unpdf, Nodemailer + Gmail SMTP, Vercel, npm; exact Groq model availability, Gmail SMTP eligibility and Vercel compatibility remain **unverified** — D-107) |
+| Major technology selections approved | ✅ Done (D-017…D-023 in DECISIONS.md — Next.js/TS, Tailwind + shadcn/ui + Lucide, Neon Postgres + Drizzle, Zod, Groq free-tier API, unpdf, Nodemailer + Gmail SMTP, Vercel, npm). Production authentication and a local genuine restricted SMTP test are user-reported as working; production SMTP compatibility is not independently confirmed. |
 | Database design | ✅ Five tables approved (`profiles`, `startups`, `founders`, `email_drafts`, `outreach_events` — D-024) + one approved infrastructure table (`rate_limits` — D-031) |
 | `docs/DATABASE_SCHEMA.md` | ✅ **Finalised** — review items R-1…R-6, R-8…R-10 resolved and applied (D-025); amended 2026-12-06 with `rate_limits` (§4.6, D-031); R-7 remains open (external service verification) |
 | UI design references | ✅ Nine design references selected |
@@ -84,13 +93,13 @@ Follow-up verification: implemented the five-point education-family rule (conser
 | Architecture proposal | ✅ Superseded — stack/AI/schema/transport decisions approved 2026-12-05 (D-017…D-025); schema spec finalised |
 | Data sourcing (20 Indian startups) | ⏳ 18 companies and 27 founders collected; 8 public unverified founder contacts. Further source verification remains; 20-company target not reached. |
 | Implementation (vertical slices) | ✅ Phases 1–7 implemented; restricted SMTP test requires local credentials and an operator-owned test inbox. |
-| Methodology doc (Google Doc) | ⏳ Not started |
-| Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not started |
+| Methodology doc (Google Doc) | ⏳ [Markdown draft](METHODOLOGY.md) ready; separate public Google Doc not yet created or verified. |
+| Submission (Tally form, deadline 2026-12-07 18:00 IST) | ⏳ Not submitted in this documentation pass. |
 
 ## Open Items (must be resolved before the relevant implementation slice)
 
 From DECISIONS.md / DATABASE_SCHEMA.md:
-- D-107 / R-7: Verification of approved external services — Groq model availability and free-tier limits, Gmail SMTP and app-password eligibility, Vercel runtime/processing limits/SMTP compatibility, and compatibility with the existing local Node.js version. All other review items (R-1…R-6, R-8…R-10) are resolved (D-025).
+- D-107 / R-7: Groq extraction/discovery, production authentication and local restricted SMTP test delivery have been reported as working. Provider limits, costs and production Vercel SMTP behavior are not independently verified in this documentation pass. All other database review items (R-1…R-6, R-8…R-10) were resolved in D-025.
 
 ## Database/Tooling Policy (confirmed 2026-12-06)
 
@@ -178,11 +187,9 @@ From DECISIONS.md / DATABASE_SCHEMA.md:
 
 Per `docs/IMPLEMENTATION_PLAN.md`:
 
-1. **Phase 1 — Foundation**: toolchain, shadcn/ui, styling and verification ✅ done (above). Remaining: env validation setup (no credentials configured yet) and external-service verification under D-107. **Partially complete.**
-2. **Phase 2 — Database and authentication**: ✅ done (above) — except repository layer (built in Phase 4 alongside profile endpoints) and D-107 external-service verification. **Complete.**
-3. **Phase 3 — Dataset**: 18 startups and 27 founders seeded; source quality and contact audit recorded above. The 20-company target and further source verification remain open.
-4. **Phases 4–7**: onboarding, discovery, composer and restricted outreach implemented; SMTP credentials and a genuine allow-listed test send remain to be verified.
-5. **Phases 8–10**: UI completion, testing/deployment, submission (README, methodology Doc with the required headings, verified links). **Not started.**
+1. **Submission document**: copy the prepared methodology into a separate Google Doc and make it accessible to anyone with the link.
+2. **Submission form**: verify the tool, repository and document links; supply the requested personal details and actual hours; submit the assignment. Do not claim submission before it is actually completed.
+3. **Later maintenance**: recheck sources and provider limits, and investigate production Vercel SMTP compatibility if needed. The internal 20-company target remains unmet; quality takes precedence over adding unsupported records.
 
 ## Working Agreements
 
