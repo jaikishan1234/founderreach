@@ -1,53 +1,21 @@
-// Minimal protected destination (Phase 2 scope): proves the session guard,
-// cookie flow and authenticated navigation work. Business dashboard features
-// arrive in later phases — nothing beyond sign-out is implemented here.
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { LayoutDashboard, ShieldCheck } from "lucide-react";
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SESSION_COOKIE, verifySession } from "@/server/auth/session";
-import { LogoutButton } from "./logout-button";
 import Link from "next/link";
-
-export const dynamic = "force-dynamic";
-
+import { desc } from "drizzle-orm";
+import { ArrowRight, CheckCircle2, Compass, FileText, MailCheck, Sparkles, Users } from "lucide-react";
+import { getDb } from "@/db";
+import { outreachEvents } from "@/db/schema";
+import { founderRows, rankedFounders } from "@/server/discovery";
+import { getProfile } from "@/server/profile";
+import { listDrafts } from "@/server/outreach";
+export const dynamic="force-dynamic";
+const label=(value:string)=>value.replaceAll("_"," ");
 export default async function DashboardPage() {
-  const store = await cookies();
-  const session = verifySession(store.get(SESSION_COOKIE)?.value);
-  if (!session) redirect("/login");
-
-  const signedInAt = new Date(session.issuedAt);
-
-  return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10">
-            <LayoutDashboard className="size-4.5 text-primary" aria-hidden="true" />
-          </div>
-          <h1 className="text-2xl font-semibold">Dashboard</h1>
-        </div>
-        <LogoutButton />
-      </header>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-            You are signed in
-          </CardTitle>
-          <CardDescription>
-            Signed in at {signedInAt.toLocaleString()}. Your session is valid for 24 hours.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">
-          Build and confirm your profile to discover founders whose backgrounds and companies
-          align with your interests.
-        </CardContent>
-      </Card>
-
-      <div className="flex flex-wrap gap-4"><Link className="rounded-lg bg-violet-700 px-5 py-3 text-white" href="/onboarding">Create or edit profile</Link><Link className="rounded-lg border bg-white px-5 py-3" href="/discover">Discover founders</Link></div>
-    </main>
-  );
+ const [profile,founders,drafts,events,matches]=await Promise.all([getProfile(),founderRows(),listDrafts(),getDb().select({draftId:outreachEvents.draftId,eventType:outreachEvents.eventType,sendMode:outreachEvents.sendMode,createdAt:outreachEvents.createdAt}).from(outreachEvents).orderBy(desc(outreachEvents.createdAt)),rankedFounders({})]);
+ const accepted=events.filter(e=>e.eventType==="send_accepted"&&e.sendMode==="test").length;
+ const active=drafts.filter(d=>d.draft.status!=="archived");
+ const stats=[{label:"Founder profiles",value:String(founders.length),sub:"In the curated dataset",icon:Users,href:"/discover"},{label:"Active drafts",value:String(active.length),sub:"Ready to revisit",icon:FileText,href:"/outreach"},{label:"Test sends accepted",value:String(accepted),sub:"Acceptance ≠ delivery",icon:MailCheck,href:"/outreach"},{label:"Your profile",value:profile?.confirmedAt?"Confirmed":"Not confirmed",sub:profile?.confirmedAt?"Ready for matching":"Add your background",icon:CheckCircle2,href:"/profile"}];
+ return <main className="mx-auto w-full px-5 py-8 sm:px-8 lg:px-10 lg:py-10"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-violet-700">Your workspace</p><h1 className="mt-2 text-[30px] font-semibold tracking-[-.045em] sm:text-4xl">A good place to begin<span className="text-violet-700">.</span></h1><p className="mt-2 text-sm text-slate-500">Your people, your context, and the next step — all in one place.</p></div><Link href="/discover" className="inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-3 text-sm font-semibold text-white hover:bg-violet-800">Explore founders <ArrowRight className="size-4"/></Link></div>
+ <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{stats.map(({label,value,sub,icon:Icon,href})=><Link key={label} href={href} className="group rounded-2xl border border-[#e9e8ef] bg-white p-5 transition hover:border-violet-200"><div className="flex items-center justify-between"><span className="flex size-10 items-center justify-center rounded-xl bg-[#f3efff] text-violet-700"><Icon className="size-4.5"/></span><ArrowRight className="size-4 text-slate-300 transition group-hover:translate-x-1 group-hover:text-violet-700"/></div><p className="mt-6 text-xs font-medium text-slate-500">{label}</p><p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p><p className="mt-2 text-xs text-slate-400">{sub}</p></Link>)}</div>
+ <div className="mt-5 grid gap-5 xl:grid-cols-[1.45fr_1fr]"><section className="rounded-2xl border bg-white p-6 sm:p-7"><div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-violet-700">A good fit starts here</p><h2 className="mt-2 text-lg font-semibold tracking-tight">Founders to explore</h2></div><Link href="/discover" className="text-xs font-semibold text-violet-700">View all →</Link></div>{!matches?<div className="mt-6 rounded-xl bg-[#f7f5ff] p-5"><p className="font-medium">Start with your profile</p><p className="mt-1 text-sm leading-6 text-slate-500">Confirm your background to see evidence-based recommendations.</p><Link href="/onboarding" className="mt-4 inline-block text-sm font-semibold text-violet-700">Complete profile →</Link></div>:<div className="mt-5 divide-y divide-slate-100">{matches.slice(0,3).map(({founder,startup,match_score,match_reasons})=><Link key={founder.id} href={`/founders/${founder.id}`} className="flex items-center gap-3 py-4 first:pt-1"><span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-xs font-semibold text-violet-700">{founder.fullName.split(" ").map(x=>x[0]).slice(0,2).join("")}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{founder.fullName}</span><span className="block truncate text-xs text-slate-500">{founder.role} · {startup.name}</span><span className="mt-1 block truncate text-xs text-slate-400">{match_reasons[0]??"Limited matching evidence available"}</span></span><span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">{match_score}/100</span></Link>)}</div>}</section>
+ <div className="space-y-5"><section className="rounded-2xl border bg-white p-6"><div className="flex items-center justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-violet-700">Your progress</p><h2 className="mt-2 text-lg font-semibold">Next steps</h2></div><Sparkles className="size-5 text-violet-600"/></div><div className="mt-5 space-y-3">{[{title:profile?.confirmedAt?"Profile confirmed":"Build your profile",detail:profile?.confirmedAt?"Your details are ready for matching.":"Your background gives matches meaning.",href:profile?.confirmedAt?"/profile":"/onboarding"},{title:"Discover founders",detail:"Explore people and sourced company details.",href:"/discover"},{title:"Review your outreach",detail:"Keep track of drafts and test activity.",href:"/outreach"}].map((item,i)=><Link key={item.title} href={item.href} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3 hover:bg-violet-50"><span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-semibold text-violet-700">0{i+1}</span><span className="min-w-0 flex-1"><span className="block text-sm font-medium">{item.title}</span><span className="block text-xs text-slate-500">{item.detail}</span></span><ArrowRight className="size-4 text-slate-400"/></Link>)}</div></section><section className="rounded-2xl bg-[#eae4fa] p-6"><Compass className="size-5 text-violet-700"/><h2 className="display-serif mt-4 text-2xl">A thoughtful first hello.</h2><p className="mt-2 text-sm leading-6 text-slate-600">Explore the details you have in common, then write a note that feels like you.</p><Link href="/discover" className="mt-4 inline-block text-sm font-semibold text-violet-800">Find a founder →</Link></section></div></div>
+ <section className="mt-5 rounded-2xl border bg-white p-6 sm:p-7"><div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-violet-700">Your activity</p><h2 className="mt-2 text-lg font-semibold">Recent outreach</h2></div><Link href="/outreach" className="text-xs font-semibold text-violet-700">View all →</Link></div>{events.length===0?<p className="mt-5 rounded-xl bg-slate-50 p-5 text-sm text-slate-500">No outreach activity yet. Your saved drafts and test activity will appear here.</p>:<div className="mt-4 divide-y divide-slate-100">{events.slice(0,5).map((event,i)=>{const draft=drafts.find(d=>d.draft.id===event.draftId);return <Link href={`/outreach/${event.draftId}`} key={`${event.draftId}-${event.createdAt.toISOString()}-${i}`} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><span><span className="font-medium capitalize">{label(event.eventType)}</span><span className="text-slate-500"> · {draft?.founder.fullName??"Draft"}</span></span><span className="text-xs text-slate-400">{event.createdAt.toLocaleDateString("en-IN")}</span></Link>})}</div>}<p className="mt-4 text-xs text-slate-400">Test acceptance is not confirmation of delivery.</p></section></main>;
 }

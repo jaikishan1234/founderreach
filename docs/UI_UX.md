@@ -2,6 +2,14 @@
 
 Status: **Approved design direction (2026-12-06).** Visual companion to `docs/PRODUCT_SPEC.md`. Layout descriptions are inspiration-grade, not pixel-perfect templates.
 
+## Phase 8 implementation (2026-12-07)
+
+The public `/` page now uses Liftoff's centred editorial hierarchy, Contra's confident mixed typography and Strategy Sculptors' modular composition as inspiration. It presents an explicitly illustrative product preview, seed-derived dataset counts, the four-step workflow and the restricted-test-send limitation; it does not load a private user profile. The Launch App link goes to `/login` (authenticated users are redirected by the existing proxy).
+
+The authenticated workspace uses a violet-accented sidebar on desktop and horizontally scrollable navigation on smaller screens. The dashboard shows live founder, profile, draft and accepted-test-send information and recent real activity. Discovery uses responsive cards, search and filters; founder pages separate company information, background, evidence gaps, contact status and sources. Profile/onboarding has a labelled PDF selection/drop area and manual-entry form. The composer presents intended and actual test recipients in separate panels, and the tracker uses readable statuses and real activity. Loading and error states, keyboard focus and responsive layouts share the workspace style. Existing matching, review and send rules remain unchanged.
+
+All 12 images in `reference/ui/` were visually inspected: landing-02 is Liftoff, landing-03 is Contra and landing-01 is Strategy Sculptors; the dashboard, discovery, founder profile, composer, tracker, resume and onboarding references informed their respective surfaces. No reference assets are embedded in the product.
+
 ---
 
 ## 1. Design direction

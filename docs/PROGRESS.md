@@ -4,7 +4,14 @@ Last updated: 2026-12-07
 
 ## Current Status
 
-**Phase: Phases 3–7 implemented; Phase 3 contact-first enrichment updated 2026-12-07. The user reports live Groq extraction and founder discovery manually tested successfully.**
+**Phase: Phases 3–8 implemented. The user reports live Groq extraction, founder discovery and a genuine restricted SMTP test manually tested successfully.**
+
+## Phase 8 — Visual redesign (2026-12-07)
+
+- Inspected all 12 supplied UI references and implemented a public landing page with an illustrative product preview, actual seed dataset counts and an explicit restricted-test-send explanation. The landing page does not expose profile information.
+- Refreshed the workspace shell, login, profile/onboarding and resume upload, dashboard, discovery, founder profile, composer, outreach tracker, loading and error states. The dashboard reads existing profile, founder, draft and event data; accepted test sends are not described as confirmed delivery.
+- Preserved matching, email-generation and SMTP logic and existing authentication and mutation paths. Responsive navigation, focus styles, evidence gaps, contact verification labels and separate intended/test-recipient displays remain visible.
+- Verification: TypeScript, ESLint, 51 automated tests and the production build passed; the separately enabled Neon outreach test passed and cleaned up its temporary records. Public landing and sign-in were visually checked at desktop and mobile widths. Read-only authenticated route checks returned 200 for dashboard, discovery, onboarding, profile, outreach, founder detail and an existing composer, and anonymous protected requests redirected to login. No test emails were sent in this phase. Authenticated pages were not visually inspected in the isolated browser session.
 
 ## Email sender identity correction (2026-12-07)
 

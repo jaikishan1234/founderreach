@@ -1,69 +1,17 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, Check, Compass, FileText, LockKeyhole, Mail, Sparkles } from "lucide-react";
+import { Brand } from "@/components/brand";
+import startupData from "../../data/seed/startups.json";
+import founderData from "../../data/seed/founders.json";
 
+const publicContacts=founderData.filter(founder => "email" in founder && founder.email && "email_source_type" in founder && founder.email_source_type === "public").length;
+const steps=[{n:"01",title:"Start with your story",description:"Add your background manually or use your resume as a starting point. You review every detail.",icon:FileText},{n:"02",title:"Find your people",description:"Explore a curated set of Indian startup founders, with transparent reasons behind each match.",icon:Compass},{n:"03",title:"Make it personal",description:"Create a thoughtful first draft grounded in your profile and the founder’s available information.",icon:Sparkles},{n:"04",title:"Review, then test",description:"Refine your message, review it, and send a restricted test to your own configured inbox.",icon:Mail}];
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+ return <div className="bg-[#fbfaf7] text-[#222031]"><header className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-6 sm:px-8"><Brand/><nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex"><a href="#how-it-works" className="hover:text-violet-700">How it works</a><a href="#the-dataset" className="hover:text-violet-700">The dataset</a><a href="#thoughtful-outreach" className="hover:text-violet-700">Thoughtful outreach</a></nav><Link href="/login" className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#24212d] px-5 py-3 text-xs font-semibold text-white transition hover:bg-violet-800 sm:text-sm">Launch app <ArrowRight className="size-4"/></Link></header>
+ <main><section className="relative mx-auto max-w-7xl px-5 pb-20 pt-16 text-center sm:px-8 sm:pt-24"><div className="mx-auto inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-violet-700"><span className="size-1.5 rounded-full bg-violet-600"/> A more thoughtful way to reach out</div><h1 className="display-serif mx-auto mt-7 max-w-4xl text-[clamp(3rem,7vw,6.5rem)] leading-[.98] font-normal">Good opportunities start with <em className="text-violet-700">real connection.</em></h1><p className="mx-auto mt-7 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">Discover Indian startup founders, find the context you share, and write an introduction that sounds like you.</p><div className="mt-8 flex flex-wrap items-center justify-center gap-3"><Link href="/login" className="inline-flex items-center gap-3 rounded-full bg-violet-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-violet-800">Get started <ArrowRight className="size-4"/></Link><a href="#how-it-works" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:border-violet-400">See how it works <ArrowDownRight className="size-4"/></a></div>
+ <div className="mx-auto mt-16 max-w-5xl rounded-[26px] border border-[#ddd5f1] bg-[#eee9fb] p-3 text-left shadow-[0_22px_80px_-40px_rgba(56,34,103,.35)] sm:mt-20 sm:p-6"><div className="overflow-hidden rounded-[18px] border border-white/80 bg-[#fbfbfd]"><div className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4"><div className="flex items-center gap-2"><span className="size-2 rounded-full bg-violet-300"/><span className="size-2 rounded-full bg-violet-200"/><span className="size-2 rounded-full bg-slate-200"/><span className="ml-3 text-xs font-semibold text-slate-500">FounderReach workspace</span></div><span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Illustrative preview</span></div><div className="grid gap-4 p-4 sm:grid-cols-[1fr_1.25fr] sm:p-6"><div className="rounded-xl bg-[#f1edff] p-5"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-violet-700">Your starting point</p><p className="display-serif mt-3 text-3xl leading-tight">A little context goes a long way.</p><p className="mt-3 max-w-xs text-xs leading-5 text-slate-600">Your skills, interests and goals help you discover relevant founders.</p><div className="mt-5 flex flex-wrap gap-1.5"><span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-slate-600">Your background</span><span className="rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-slate-600">Your interests</span></div></div><div className="rounded-xl border border-slate-200 bg-white p-5"><div className="flex items-center justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.15em] text-slate-400">Discover</p><p className="mt-1 text-sm font-semibold">Founders worth knowing</p></div><Compass className="size-4 text-violet-600"/></div><div className="mt-4 space-y-2">{["Developer tools","Enterprise software","Artificial intelligence"].map((label,i)=><div key={label} className="flex items-center gap-3 rounded-lg border border-slate-100 px-3 py-2.5"><span className={`flex size-9 items-center justify-center rounded-lg text-xs font-bold ${i===0?"bg-violet-100 text-violet-700":i===1?"bg-amber-50 text-amber-700":"bg-emerald-50 text-emerald-700"}`}>{["DT","ES","AI"][i]}</span><span className="flex-1 text-xs font-semibold">{label}<span className="mt-1 block text-[10px] font-normal text-slate-400">Explore sourced company context</span></span><ArrowRight className="size-3.5 text-slate-400"/></div>)}</div></div></div></div></div><p className="mt-4 text-xs text-slate-400">A preview of the workflow, not a live user profile.</p></section>
+ <section id="the-dataset" className="border-y border-[#e9e6e1] bg-white"><div className="mx-auto grid max-w-6xl gap-7 px-6 py-10 sm:grid-cols-4 sm:items-center"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-violet-700">Curated with care</p><p className="mt-2 text-sm text-slate-500">A focused starting point for your research.</p></div>{[[String(startupData.length),"Indian startup companies"],[String(founderData.length),"founder profiles"],[String(publicContacts),"public professional contacts"]].map(([n,label])=><div key={label} className="border-l border-slate-200 pl-5"><p className="display-serif text-4xl">{n}</p><p className="mt-1 text-xs text-slate-500">{label}</p></div>)}</div></section>
+ <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"><div className="grid gap-5 md:grid-cols-2 md:items-end"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-violet-700">The process</p><h2 className="display-serif mt-4 text-4xl leading-tight sm:text-5xl">Less noise.<br/><em>More intention.</em></h2></div><p className="max-w-sm text-sm leading-7 text-slate-500 md:justify-self-end">From a blank page to a considered introduction, FounderReach helps you keep the details that matter in one place.</p></div><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{steps.map(({n,title,description,icon:Icon})=><article key={n} className="flex min-h-64 flex-col rounded-2xl border border-[#e9e6ee] bg-white p-6"><div className="flex items-center justify-between"><span className="flex size-11 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><Icon className="size-5"/></span><span className="text-xs font-medium text-slate-400">{n} / 04</span></div><h3 className="mt-9 text-lg font-semibold tracking-tight">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{description}</p></article>)}</div></section>
+ <section id="thoughtful-outreach" className="mx-auto max-w-6xl px-5 pb-24 sm:px-8"><div className="grid overflow-hidden rounded-[28px] bg-[#e9e1fa] md:grid-cols-2"><div className="p-8 sm:p-12"><p className="text-xs font-bold uppercase tracking-[.16em] text-violet-700">Built for thoughtfulness</p><h2 className="display-serif mt-5 text-4xl leading-tight sm:text-5xl">A better first note starts with <em>real details.</em></h2><p className="mt-5 max-w-md text-sm leading-7 text-slate-600">Review the evidence, shape your message and stay in control. Recommendations do not assume a company is hiring; follow-ups are recorded manually.</p><Link href="/login" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#252132] px-6 py-3.5 text-sm font-semibold text-white hover:bg-violet-800">Open FounderReach <ArrowRight className="size-4"/></Link></div><div className="flex items-center p-6 sm:p-10"><div className="w-full rounded-2xl border border-white/70 bg-white p-6 shadow-sm"><p className="text-xs font-bold uppercase tracking-widest text-violet-700">Made for careful outreach</p>{["Understand why a founder is relevant","Edit and review every draft","Test sends go only to your configured inbox"].map(item=><p key={item} className="mt-5 flex items-start gap-3 text-sm text-slate-700"><Check className="mt-0.5 size-4 shrink-0 text-violet-700"/>{item}</p>)}<p className="mt-6 border-t pt-4 text-xs leading-5 text-slate-500"><LockKeyhole className="mr-1 inline size-3.5"/>Founder addresses are not used as test recipients. Public contacts are not independently mailbox-verified.</p></div></div></div></section></main>
+ <footer className="border-t border-[#e9e6e1] bg-white"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 py-8 sm:px-8"><Brand/><p className="text-xs text-slate-500">A thoughtful introduction is a good place to start.</p><Link href="/login" className="text-xs font-semibold text-violet-700">Launch app →</Link></div></footer></div>;
 }
